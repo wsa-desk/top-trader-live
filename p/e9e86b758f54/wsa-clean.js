@@ -8,8 +8,8 @@
   var busy = false;
 
   /* ---------- 1 nav ---------- */
-  var MAIN = [["index.html", "Calls", ["calls", "home", "desk"]], ["record.html", "Record", ["record", "systems"]], ["t/core.html", "Core", ["core", "traders", "positions"]], ["whales.html", "Whales", ["whales"]]];
-  var MORE = [["t/leaderboard.html", "Leaders"], ["insights.html", "Insights"], ["strength.html", "Strength"], ["bot.html", "Grok bot"], ["wallet-changes.html", "Wallet changes"], ["method.html", "How it works"], ["war-room.html", "Watchfloor", "wf"]];
+  var MAIN = [["index.html", "Calls", ["calls", "home", "desk"]], ["record.html", "Record", ["record", "systems"]], ["t/core.html", "Core", ["core", "traders", "positions"]], ["whales.html", "Whales", ["whales"]], ["war-room.html", "Watchfloor", ["war-room"], "wf"]];
+  var MORE = [["t/leaderboard.html", "Leaders"], ["insights.html", "Insights"], ["strength.html", "Strength"], ["bot.html", "Grok bot"], ["wallet-changes.html", "Wallet changes"], ["method.html", "How it works"]];
   function rootOf(nav) {
     var a = q('a[href$="index.html"]', nav);
     if (a) return a.getAttribute("href").replace(/index\.html$/, "");
@@ -22,10 +22,13 @@
     if (/^(\.\.\/)/.test(root) === false && inT && !/^https?:|^\//.test(root)) root = "../" + root.replace(/^(\.\/)?/, "");
     var curMain = null;
     MAIN.forEach(function (m) { if (m[2].indexOf(page) >= 0) curMain = m[0]; });
-    var html = MAIN.map(function (m) { return '<a href="' + root + m[0] + '"' + (m[0] === curMain ? ' aria-current="page"' : "") + ">" + m[1] + "</a>"; }).join("");
+    var html = MAIN.map(function (m) {
+      var wf = m[3] === "wf";
+      return '<a href="' + root + m[0] + '"' + (m[0] === curMain ? ' aria-current="page"' : "") + (wf ? ' class="wf-link"' : "") + ">" + (wf ? '<span class="wf-dot" aria-hidden="true"></span>' : "") + m[1] + "</a>";
+    }).join("");
     var pop = MORE.map(function (m) {
-      var cur = (m[0].replace(/^t\//, "").replace(/\.html$/, "") === page) || (m[2] === "wf" && page === "war-room");
-      return '<a href="' + root + m[0] + '"' + (cur ? ' aria-current="page"' : "") + ">" + (m[2] === "wf" ? '<span class="wf-dot" aria-hidden="true"></span>' : "") + m[1] + "</a>";
+      var cur = (m[0].replace(/^t\//, "").replace(/\.html$/, "") === page);
+      return '<a href="' + root + m[0] + '"' + (cur ? ' aria-current="page"' : "") + ">" + m[1] + "</a>";
     }).join("");
     var moreCur = !curMain;
     html += '<div class="wc-more' + (moreCur ? " cur" : "") + '"><button type="button" aria-haspopup="true" aria-expanded="false">More</button><div class="wc-pop" role="menu">' + pop + "</div></div>";
@@ -91,7 +94,8 @@
     return "<h1>Trade alongside the biggest wallets on Hyperliquid.</h1>" +
       '<p class="wc-lede">' + lede + "</p>" +
       '<div class="wc-ctas"><a class="wc-cta" href="' + esc(f.channel || TG) + '" rel="noopener">Join Telegram</a>' +
-      '<a class="wc-cta2" href="record.html">See the record</a></div>' +
+      '<a class="wc-cta2" href="record.html">See the record</a>' +
+      '<a class="wc-cta2 wc-cta-wf" href="war-room.html"><span class="wf-dot" aria-hidden="true"></span>Open the Watchfloor</a></div>' +
       '<p class="wc-live">' + esc(live) + "</p>" +
       (proof.length ? '<p class="wc-proof">' + proof.join(" · ") + "</p>" : "");
   }

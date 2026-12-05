@@ -77,7 +77,8 @@ body main{max-width:1100px}
   .wc-hero{margin:2px 0 22px}
   .wc-hero h1{max-width:none;font-size:clamp(30px,10.5vw,42px)}
   .wc-hero .wc-lede{font-size:15px;margin-bottom:18px}
-  .wc-hero .wc-ctas a{flex:1 1 calc(50% - 10px);text-align:center}
+  .wc-hero .wc-cta{flex:1 1 100%;text-align:center}
+  .wc-hero .wc-cta2{flex:1 1 calc(50% - 10px);text-align:center}
   .wc-hero .wc-proof{gap:6px 14px;font-size:13px}
   .wc-hero .wc-proof span{white-space:normal}
 }
@@ -109,11 +110,19 @@ body :is(.nav,.v4-nav) a[aria-current]{background:var(--wc-s2);color:var(--wc-in
 .wc-pop a:hover{background:var(--wc-s2)!important}
 .wc-pop a[aria-current]{color:var(--wc-dim)!important}
 .wc-pop hr{border:0;height:6px;margin:0}
-body :is(.bnav,.v4-bnav){grid-template-columns:repeat(5,1fr)!important;border-top-color:transparent!important;background:color-mix(in srgb,var(--wc-s1) 96%,transparent)}
+body :is(.bnav,.v4-bnav){grid-template-columns:repeat(6,minmax(0,1fr))!important;border-top-color:transparent!important;background:color-mix(in srgb,var(--wc-s1) 96%,transparent)}
 body :is(.bnav,.v4-bnav) a{font-size:12px;padding:14px 2px}
 body :is(.bnav,.v4-bnav) .wc-more{display:flex}
 body :is(.bnav,.v4-bnav) .wc-more>button{flex:1;padding:14px 2px;font-size:12px;border-radius:0}
 body :is(.bnav,.v4-bnav) .wc-more>button::after{display:none}
+body :is(.nav,.v4-nav) a.wf-link{display:inline-flex;align-items:center;gap:6px}
+body :is(.bnav,.v4-bnav) a.wf-link{display:flex;align-items:center;justify-content:center;gap:4px}
+.wc-hero .wc-cta-wf{gap:8px}
+@media(max-width:480px){
+  body :is(.bnav,.v4-bnav) a, body :is(.bnav,.v4-bnav) .wc-more>button{font-size:11px;padding:12px 1px}
+  body :is(.bnav,.v4-bnav) .wf-dot{display:none!important}
+}
+
 body :is(.bnav,.v4-bnav) .wc-pop{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));top:auto;min-width:0}
 
 /* ---------- wallet rows: grade chips + changes log ---------- */
