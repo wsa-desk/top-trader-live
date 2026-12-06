@@ -188,11 +188,14 @@ a{color:inherit}
 .music-btn.on .eq i:nth-child(4){animation-duration:.6s;animation-delay:.03s}
 @keyframes eq{from{height:3px}to{height:12px}}
 #musicVol{width:72px;height:24px;margin:0;padding:0;accent-color:var(--ac);cursor:pointer;background:transparent}
-/*wf-music-css-r2*/
-.music-sel{height:32px;max-width:142px;padding:0 8px;border-radius:8px;border:1px solid var(--ln,#2a2a2a);background:var(--s2,#141414);color:var(--txt,#e6edf3);font:600 12px/1 inherit;cursor:pointer}
+/*wf-music-css-r3*/
+.music-sel{height:32px;max-width:200px;padding:0 8px;border-radius:8px;border:1px solid var(--ln,#2a2a2a);background:var(--s2,#141414);color:var(--txt,#e6edf3);font:600 12px/1 inherit;cursor:pointer}
+.music-sel optgroup{font-weight:700;color:var(--mut,#8b949e);font-style:normal}
 .music-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-@media (max-width:1100px){.music-sel{max-width:118px;font-size:11px;padding:0 6px}}
-/* /wf-music-css-r2 */
+.music-credit{font:500 10px/1.3 inherit;color:var(--mut,#8b949e);margin:0 0 0 6px;white-space:nowrap}
+.music-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:1100px){.music-sel{max-width:148px;font-size:11px;padding:0 6px}.music-credit{display:none}}
+/* /wf-music-css-r3 */
 @media (max-width:1100px){.music-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}#musicVol{width:56px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bg,.scan{animation:none!important}.draw{stroke-dashoffset:0}}
 </style>
@@ -212,18 +215,32 @@ a{color:inherit}
     <div class="health" id="health"></div>
     <button class="btn" id="arm" title="Sound + toast on Open / Close / Flip, max one per 30s">🔈 Arm pings</button>
     <button class="btn ghost" id="test" title="Play a test ping">Test</button>
-    <div class="music" id="music"><!--wf-music-html-r2-->
+    <div class="music" id="music"><!--wf-music-html-r3-->
       <button type="button" class="btn music-btn" id="musicBtn" aria-pressed="false" title="Floor music, loops while on">
         <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="music-lbl">Music</span>
       </button>
       <label class="music-hide" for="musicSel">Track</label>
       <select id="musicSel" class="music-sel" aria-label="Floor music">
-        <option value="lofi">Lo-fi</option>
-        <option value="hiphop">Dark hip-hop</option>
-        <option value="synth">Synthwave</option>
+        <option value="lofi">Lo-fi (original)</option>
+        <optgroup label="Lofi hip-hop">
+          <option value="sleepy-cat">Sleepy Cat</option>
+          <option value="sweet-september">Sweet September</option>
+          <option value="lofi-01">Lo-Fi 01</option>
+          <option value="lofi-03">Lo-Fi 03</option>
+          <option value="lofi-04">Lo-Fi 04</option>
+        </optgroup>
+        <optgroup label="Trader">
+          <option value="complicated">Complicated</option>
+          <option value="need-for-speed">Need for Speed</option>
+          <option value="loop-machine">Loop Machine</option>
+          <option value="digital-clouds">Digital Clouds</option>
+          <option value="thunder">Thunder</option>
+          <option value="echoes">Echoes</option>
+        </optgroup>
       </select>
       <input type="range" id="musicVol" min="0" max="100" value="35" step="1" aria-label="Music volume">
+      <span class="music-credit"><a href="MUSIC_LICENCES.md">Music credits</a></span>
       <audio id="musicEl" preload="none" loop playsinline></audio>
     </div>
     <div class="pbar" id="pbar"></div>
@@ -468,8 +485,19 @@ if(DEMO){const W=["DEMO-A","DEMO-B"],C=["BTC","ETH","SOL","HYPE"],A=["OPEN","ADD
     if(e.act==="FLIP")e.from=e.side==="LONG"?"SHORT":"LONG";S.demoEv.unshift(e);renderTape(false);handleNew([e]);
     const card=document.querySelector(".w");if(card){card.classList.remove("glow");void card.offsetWidth;card.classList.add("glow")}},7000)}
 /* ---------- floor ambience ---------- */
-/*wf-music-js-r2*/
-const TRACKS={lofi:{label:"Lo-fi",title:"Dark lofi floor ambience, loops while on",files:["watchfloor-lofi.ogg","watchfloor-lofi.mp3"]},hiphop:{label:"Dark hip-hop",title:"Dark lo-fi hip hop with heavier beats and bass, loops while on",files:["watchfloor-hiphop.ogg","watchfloor-hiphop.mp3"]},synth:{label:"Synthwave",title:"Dark night-drive synthwave, loops while on",files:["watchfloor-synthwave.ogg","watchfloor-synthwave.mp3"]}};
+/*wf-music-js-r3*/
+const TRACKS={lofi:{label:"Lo-fi (original)",title:"Dark lofi floor ambience, loops while on",files:["watchfloor-lofi.ogg","watchfloor-lofi.mp3"]},
+"sleepy-cat":{label:"Sleepy Cat",title:"Lofi hip-hop: Sleepy Cat — Alejandro Magaña, Mixkit",files:["watchfloor-sleepy-cat.ogg","watchfloor-sleepy-cat.mp3"]},
+"sweet-september":{label:"Sweet September",title:"Lofi hip-hop: Sweet September — Arulo, Mixkit",files:["watchfloor-sweet-september.ogg","watchfloor-sweet-september.mp3"]},
+"lofi-01":{label:"Lo-Fi 01",title:"Lofi hip-hop: Lo-Fi 01 — Lily J, Mixkit",files:["watchfloor-lofi-01.ogg","watchfloor-lofi-01.mp3"]},
+"lofi-03":{label:"Lo-Fi 03",title:"Lofi hip-hop: Lo-Fi 03 — Lily J, Mixkit",files:["watchfloor-lofi-03.ogg","watchfloor-lofi-03.mp3"]},
+"lofi-04":{label:"Lo-Fi 04",title:"Lofi hip-hop: Lo-Fi 04 — Lily J, Mixkit",files:["watchfloor-lofi-04.ogg","watchfloor-lofi-04.mp3"]},
+complicated:{label:"Complicated",title:"Trader: Complicated — Arulo, Mixkit",files:["watchfloor-complicated.ogg","watchfloor-complicated.mp3"]},
+"need-for-speed":{label:"Need for Speed",title:"Trader: Need for speed — Arulo, Mixkit",files:["watchfloor-need-for-speed.ogg","watchfloor-need-for-speed.mp3"]},
+"loop-machine":{label:"Loop Machine",title:"Trader: Like a Loop Machine — Michael Ramir C., Mixkit",files:["watchfloor-loop-machine.ogg","watchfloor-loop-machine.mp3"]},
+"digital-clouds":{label:"Digital Clouds",title:"Trader: Digital Clouds — Alejandro Magaña, Mixkit",files:["watchfloor-digital-clouds.ogg","watchfloor-digital-clouds.mp3"]},
+thunder:{label:"Thunder",title:"Trader: Thunder — Arulo, Mixkit",files:["watchfloor-thunder.ogg","watchfloor-thunder.mp3"]},
+echoes:{label:"Echoes",title:"Trader: Echoes — Andrew Ev, Mixkit",files:["watchfloor-echoes.ogg","watchfloor-echoes.mp3"]}};
 const MUSIC={on:false,vol:Math.min(1,Math.max(0,parseFloat(localStorage.getItem("wf_music_vol")||"0.35")||0.35)),ctx:null,buf:null,src:null,gain:null,want:localStorage.getItem("wf_music")==="1",loading:null,track:TRACKS[localStorage.getItem("wf_music_track")]?localStorage.getItem("wf_music_track"):"lofi"};
 function musicUI(){const b=$("#musicBtn");if(!b)return;b.classList.toggle("on",MUSIC.on);b.setAttribute("aria-pressed",MUSIC.on?"true":"false");const t=TRACKS[MUSIC.track]||TRACKS.lofi;b.title=t.title;const l=b.querySelector(".music-lbl");if(l)l.textContent=MUSIC.on?"On":"Music";const s=$("#musicSel");if(s&&s.value!==MUSIC.track)s.value=MUSIC.track}
 function trimLoop(buf){const ch=buf.getChannelData(0),sr=buf.sampleRate,thr=8e-4;let a=0,b=ch.length-1;while(a<b&&Math.abs(ch[a])<thr)a++;while(b>a&&Math.abs(ch[b])<thr)b--;a=Math.max(0,a-16);b=Math.min(ch.length-1,b+16);const n=b-a+1;if(n<sr*8||n>=ch.length)return buf;const out=MUSIC.ctx.createBuffer(buf.numberOfChannels,n,sr);for(let c=0;c<buf.numberOfChannels;c++)out.getChannelData(c).set(buf.getChannelData(c).subarray(a,b+1));return out}
@@ -491,7 +519,7 @@ $("#musicVol").addEventListener("input",e=>{MUSIC.vol=Math.max(0,Math.min(1,(+e.
 const sel=$("#musicSel");if(sel){sel.value=MUSIC.track;sel.addEventListener("change",e=>musicSetTrack(e.target.value))}
 if(MUSIC.want){const resume=e=>{if(e.target.closest("#musicBtn,#musicVol,#musicSel"))return;musicStart().catch(()=>{})};document.addEventListener("pointerdown",resume,{once:true,capture:true})}
 musicUI();
-/* /wf-music-js-r2 */
+/* /wf-music-js-r3 */
 setArm();poll().catch(()=>{}).finally(schedule);
 })();
 </script>
