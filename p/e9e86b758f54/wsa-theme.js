@@ -105,28 +105,3 @@
   set(get(), false); // sync meta theme-color
   window.addEventListener("storage", function (e) { if (e.key === KEY && (e.newValue === "light" || e.newValue === "dark")) set(e.newValue, false); });
 })();
-
-/* Event alerts: load shared toast/bell on every page (cache-bust ?v=1 with this file). */
-(function loadPings() {
-  "use strict";
-  var src = document.currentScript && document.currentScript.src;
-  if (!src) {
-    var ss = document.querySelectorAll('script[src*="wsa-theme.js"]');
-    src = ss.length ? ss[ss.length - 1].src : "";
-  }
-  var root = src ? new URL(".", src).href : "./";
-  if (!document.querySelector("link[data-wsa-pings]")) {
-    var l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.href = root + "ping-alerts.css?v=3";
-    l.setAttribute("data-wsa-pings", "1");
-    (document.head || document.documentElement).appendChild(l);
-  }
-  if (!document.querySelector("script[data-wsa-pings]")) {
-    var s = document.createElement("script");
-    s.src = root + "ping-alerts.js?v=4";
-    s.defer = true;
-    s.setAttribute("data-wsa-pings", "1");
-    (document.head || document.documentElement).appendChild(s);
-  }
-})();
