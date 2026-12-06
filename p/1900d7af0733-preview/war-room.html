@@ -52,7 +52,7 @@ a{color:inherit}
 .pbar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--ac),var(--up));transform-origin:left;transform:scaleX(0)}
 .pbar.run{animation:pfill linear forwards}@keyframes pfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* compass strip */
-.strip{display:grid;grid-template-columns:300px 1fr 360px;gap:10px}
+.strip{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,360px);gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
 .card h3{margin:0;font:600 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .dialc{padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
@@ -78,7 +78,7 @@ a{color:inherit}
 .spark{width:100%;height:58px;display:block;margin-top:4px;overflow:visible}
 @keyframes pop{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
 /* main columns */
-.cols{display:grid;grid-template-columns:270px 1fr 400px;gap:10px;min-height:0}
+.cols{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) minmax(0,400px);gap:10px;min-height:0}
 .col{display:flex;flex-direction:column;min-height:0}
 .colh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .colh .ct{margin-left:auto;color:var(--mut);font:500 11px/1.4 var(--mono)}
@@ -175,7 +175,16 @@ a{color:inherit}
 .toast.out{animation:tout .4s var(--ease) forwards}
 .toast .h{font:700 11px/1.4 var(--sans);letter-spacing:.04em;color:var(--ac)}
 @keyframes tin{from{opacity:0;transform:translateX(40px) scale(.9)}}@keyframes tout{to{opacity:0;transform:translateX(40px)}}
-@media (max-width:1500px){.cols{grid-template-columns:230px 1fr 350px}.strip{grid-template-columns:330px minmax(0,1fr) 260px}.dial{width:96px}.dialtxt .big{font-size:15px}.dialtxt .sub{font-size:11px}}
+/*wf-fit-1363*/
+html,body{width:100%;max-width:100%}
+.app{width:100%;max-width:100%;min-width:0;overflow-x:hidden;grid-template-columns:minmax(0,1fr)}
+.strip,.cols{width:100%;max-width:100%;min-width:0}
+.strip > *,.cols > *{min-width:0}
+.bars{min-width:0}
+/* /wf-fit-1363 */
+
+
+@media (max-width:1500px){.cols{grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,350px)}.strip{grid-template-columns:minmax(0,330px) minmax(0,1fr) minmax(0,260px)}.dial{width:96px}.dialtxt .big{font-size:15px}.dialtxt .sub{font-size:11px}}
 @media (max-width:1100px){html,body{overflow:auto}.app{height:auto}.cols,.strip{grid-template-columns:1fr}.scroll{max-height:70vh}.health{margin-left:0}.top{flex-wrap:wrap}.zsum{grid-template-columns:repeat(3,1fr)}}
 .music{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .music-btn{display:inline-flex;align-items:center;gap:7px;min-height:32px}
