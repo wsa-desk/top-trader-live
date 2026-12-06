@@ -1,0 +1,53 @@
+/* ===== Calls today (separate module: calls.js / calls.json). Remove = delete these 2 files + the 3 tags in index.html ===== */
+#callsToday{margin:0 0 var(--s2)}
+.ct-card{border:1px solid var(--line);border-left-width:1px;background:var(--panel);box-shadow:none;padding:24px}
+.ct-card.ct-warn{color:var(--short);border-color:var(--short)}
+.ct-h{display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s1)}
+.ct-h h2{margin:0;font-size:var(--f16);color:var(--acc);letter-spacing:.5px;text-transform:uppercase}
+.ct-n{font:700 var(--f13) var(--mono);color:var(--hi)}.ct-sub{margin-left:auto;color:var(--sub);font:500 var(--f11) var(--mono)}
+.ct-flag{color:var(--short);border:1px solid var(--short);padding:3px var(--s1);margin:0 0 var(--s1);font:600 var(--f11) var(--mono)}
+.ct-t td,.ct-t th{white-space:nowrap}
+.ct-t tr.ct-sub td{white-space:normal;padding-top:0;padding-bottom:10px;border-top:0;color:var(--sub);font-size:var(--f11)}
+.ct-t tr.ct-main td{border-bottom:0;padding-bottom:2px}
+.ct-meta{margin:1px 0;line-height:1.45}
+.ct-wallets{color:var(--text)}
+.ct-w{white-space:nowrap;margin-right:2px}
+.ct-tier{font:700 12px/1.4 var(--mono);letter-spacing:.4px;padding:0 3px;border:1px solid var(--line2);color:var(--sub)}
+.ct-tier.CORE{color:var(--acc);border-color:rgba(139,154,171,.5)}.ct-tier.REVIEW{color:var(--hi)}.ct-tier.DEMOTED{color:var(--muted)}
+.ct-pnl{font:600 var(--f11) var(--mono);color:var(--hi)}
+.ct-badge{font:700 12px/1.4 var(--mono);letter-spacing:.4px;padding:0 4px;border:1px solid var(--line2);color:var(--sub);vertical-align:middle}
+.ct-badge.ok{color:var(--long);border-color:rgba(52,211,153,.55)}.ct-badge.bad{color:var(--short);border-color:rgba(240,96,93,.6)}.ct-badge.warn{color:var(--acc);border-color:rgba(139,154,171,.5)}
+.ct-st{font:700 12px/1.4 var(--mono);letter-spacing:.4px;padding:1px 5px;border:1px solid var(--line2);color:var(--sub)}
+.ct-st.open{color:var(--acc);border-color:rgba(139,154,171,.55)}.ct-st.ok{color:var(--long);border-color:rgba(52,211,153,.55)}
+.ct-st.bad{color:var(--short);border-color:rgba(240,96,93,.6)}.ct-st.warn{color:#07090C;background:var(--short);border-color:var(--short)}
+.ct-flagchip{margin-left:6px;font:700 12px/1.4 var(--mono);color:var(--acc);border:1px dashed var(--acc);padding:0 3px;vertical-align:middle;cursor:help}
+.ct-empty{padding:var(--s1) 0;color:var(--sub)}.ct-empty b{color:var(--hi)}
+.ct-foot{margin:var(--s1) 0 0;color:var(--sub);font-size:var(--f11)}
+@media (max-width:640px){.ct-sub{margin-left:0;width:100%}.ct-t{font-size:12px}.ct-w{white-space:normal}}
+
+.ct-ote{color:var(--long);border-color:var(--long)}
+
+.ct-macro{color:var(--text)}
+.ct-macbody{color:var(--sub);margin-top:1px}
+.ct-verdict{font:700 12px/1.4 var(--mono);letter-spacing:.4px;padding:0 4px;border:1px solid var(--line2);color:var(--sub);vertical-align:middle}
+.ct-verdict.SUPPORTS{color:var(--long);border-color:rgba(52,211,153,.55)}
+.ct-verdict.AGAINST{color:var(--short);border-color:rgba(240,96,93,.6)}
+.ct-verdict.NEUTRAL{color:var(--sub)}
+.ct-timing{font:700 12px/1.4 var(--mono);letter-spacing:.4px;padding:0 4px;border:1px solid var(--line2);vertical-align:middle}
+.ct-timing.GOOD{color:var(--long);border-color:rgba(52,211,153,.55)}
+.ct-timing.CHASE{color:#07090C;background:var(--short);border-color:var(--short)}
+.ct-timing.WAIT{color:var(--acc);border-color:rgba(139,154,171,.55)}
+.ct-patience{color:var(--acc);font-weight:600}
+.ct-squeeze{color:var(--short);border-color:var(--short)}
+
+.ct-aplus{color:#07090C;background:var(--acc);border-color:var(--acc);border-style:solid}
+.ct-t tr.ct-aplus-row td{background:rgba(139,154,171,.08)}
+.ct-t tr.ct-aplus-row.ct-main td{box-shadow:inset 3px 0 0 var(--acc)}
+.ct-card.ct-record{margin-top:var(--s2);border:1px solid var(--line);background:var(--panel);box-shadow:none;padding:24px}
+.ct-card.ct-record h2{color:var(--hi)}
+.ct-rec-tot{margin:0 0 var(--s1);font:600 var(--f13) var(--mono);color:var(--text)}
+.ct-rec-tier{color:var(--sub);font:500 var(--f11) var(--mono);margin:0 0 4px}
+
+/* calibration panel (calibration.json) */
+#callCalibration{margin-top:var(--s2)}
+#callCalibration .ct-badge{white-space:nowrap}

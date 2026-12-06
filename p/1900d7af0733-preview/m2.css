@@ -1,0 +1,112 @@
+/* Mobile batch 2 (30 Nov 2026). Loaded last on every page.
+   1. Calls as compact trading rows (calls.js row()), Open / Ideas / Resolved tabs.
+   2. Mobile (<900px): fewer boxes. Spacing and hairlines instead of card borders; cards only for the Desk open-calls
+      block and an Enter now row. Type: section titles 18px semibold, body 15px, secondary 13px; taps 44px min.
+   Terminal palette only (theme.css tokens). No gradients, glow or new colours. */
+
+/* ---------- call rows (all widths) ---------- */
+.ct-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;margin:0 0 16px;background:var(--panel);border-radius:12px;max-width:420px}
+.ct-tabs button{appearance:none;border:0;background:transparent;color:var(--muted);min-height:40px;border-radius:10px;font:600 14px/1 var(--sans);cursor:pointer;transition:color var(--t),background var(--t)}
+.ct-tabs button:hover{color:var(--hi)}
+.ct-tabs button[aria-selected=true]{background:var(--panel3);color:var(--hi)}
+.ct-tabs .ct-n2{font:500 13px/1 var(--mono);color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
+.ct-tabs button[aria-selected=true] .ct-n2{color:var(--text)}
+.ct-pane[hidden]{display:none}
+.ct-group{margin:0 0 24px}
+.ct-group .ttl-h{margin:0 0 4px}
+.ct-group .ttl-h h2{font:600 13px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ct-emptyline{margin:0 0 24px;color:var(--muted);font:400 14px/1.5 var(--sans)}
+.ct-noact{margin:0 0 20px}
+.ct-list{display:flex;flex-direction:column}
+.ct-row{border-top:1px solid var(--line-soft)}
+.ct-row:last-child{border-bottom:1px solid var(--line-soft)}
+.ct-row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:10px;align-items:end;padding:14px 0;min-height:44px;-webkit-tap-highlight-color:transparent}
+.ct-row>summary::-webkit-details-marker{display:none}
+.ct-row>summary:active{background:var(--gold-dim)}
+.ct-id{grid-column:1/3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;align-self:center}
+.ct-id .sym{font:600 18px/1.1 var(--sans);color:var(--hi);letter-spacing:-.01em}
+.ct-xyz{font:500 12px/1.4 var(--mono);color:var(--muted);margin-left:-4px}
+.ct-row .st{letter-spacing:.02em;text-transform:none;font-size:13px;padding:3px 8px}
+.ct-state{grid-column:3/5;grid-row:1;justify-self:end;align-self:center;display:flex;align-items:center;white-space:nowrap}
+#callsToday .ttl-fresh{font:400 13px/1.45 var(--sans);color:var(--muted);margin:0 0 16px}
+.ct-c{min-width:0}
+.ct-row .ct-c .k{display:block;text-transform:none;letter-spacing:0;font:400 12px/1.2 var(--sans);color:var(--muted);margin-bottom:4px}
+.ct-c .v{display:block;font:500 15px/1.2 var(--mono);color:var(--hi);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-c .v.pos,.ct-r.pos{color:var(--long)} .ct-c .v.neg,.ct-r.neg{color:var(--short)}
+.ct-r{font:500 14px/1.2 var(--mono);color:var(--muted);margin-right:10px;font-variant-numeric:tabular-nums}
+.ct-now{text-align:right}
+.ct-when{grid-column:1/-1;display:flex;align-items:center;gap:6px;font:400 13px/1.3 var(--sans);color:var(--muted)}
+.ct-chev{margin-left:auto;font:400 20px/1 var(--sans);color:var(--muted);transition:transform var(--t)}
+.ct-row[open] .ct-chev{transform:rotate(90deg)}
+.ct-body{padding:0 0 18px}
+.ct-status-line{margin:0;font:600 15px/1.4 var(--sans);color:var(--hi)}
+.ct-row.is-enter .ct-status-line{color:var(--enter)}
+.ct-body .ttl-note{margin:6px 0 0;font:400 15px/1.5 var(--sans);color:var(--text)}
+.ct-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:14px 0 0}
+.ct-dl div{min-width:0}
+.ct-dl dt{font:400 12px/1.2 var(--sans);color:var(--muted);margin:0 0 3px}
+.ct-dl dd{margin:0;font:500 14px/1.3 var(--mono);color:var(--hi);font-variant-numeric:tabular-nums}
+.ct-bh{margin:18px 0 6px;font:600 13px/1.2 var(--sans);color:var(--muted)}
+.ct-body .ttl-call-meta{margin:0;font:400 13px/1.5 var(--sans);color:var(--text)}
+.ct-body .ct-meta{font:400 13px/1.5 var(--sans);color:var(--muted);margin:0 0 8px;overflow-wrap:anywhere}
+.ct-body .ct-wallets{color:var(--text)}
+/* Enter now is the one row that earns a card */
+.ct-row.is-enter{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:0 16px;margin:0 0 8px}
+.ct-row.is-enter + .ct-row{border-top:0}
+.ct-colhead{display:none}
+#callsToday .ct-foot{padding:0;margin:8px 0 0;font:400 13px/1.5 var(--sans);color:var(--muted)}
+
+/* desktop: one line per call, with a column header */
+@media(min-width:900px){
+  .ct-colhead{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,.9fr)) minmax(0,1.2fr) minmax(0,2fr);column-gap:16px;padding:0 8px 8px;font:500 12px/1.2 var(--sans);color:var(--muted)}
+  .ct-colhead span:nth-child(5){text-align:right}
+  .ct-row>summary{grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,.9fr)) minmax(0,1.2fr) minmax(0,2fr);column-gap:16px;align-items:center;padding:12px 8px;border-radius:8px}
+  .ct-row>summary:hover{background:var(--gold-dim)}
+  .ct-id{grid-column:auto}
+  .ct-state{grid-column:auto;grid-row:auto;justify-self:start}
+  .ct-when{grid-column:auto;font-size:13px}
+  .ct-row .ct-c .k{display:none}
+  .ct-r{min-width:52px;text-align:right}
+  .ct-body{padding:0 8px 20px;max-width:880px}
+  .ct-dl{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ct-group .ttl-h{margin:0 0 8px}
+}
+
+/* ---------- mobile design system ---------- */
+@media(max-width:899px){
+  :root{--bottom-nav:64px}
+  .ttl-app{padding-left:16px;padding-right:16px}
+  .ttl-lede,.ttl-intro{font-size:15px;line-height:1.5}
+  .ttl-note{font-size:15px}
+  /* section titles */
+  .ttl-card h2,.card-h h2,.ct-h h2,.ttl-sec-h h2,.dk-h h2,.ag-box>.ag-h h2{font:600 18px/1.25 var(--sans);letter-spacing:-.01em;text-transform:none;color:var(--hi)}
+  /* borders off: hairline-separated sections */
+  .ttl-card,.card,.ct-card,.ct-card.ct-record,.ag-box{background:transparent;border:0;border-top:1px solid var(--line-soft);border-radius:0;box-shadow:none;padding:24px 0 0}
+  .ttl-card:hover,.card:hover{box-shadow:none}
+  .ag-box>.ag-h{padding:0 0 12px;border-bottom:0}
+  .ct-card .ct-h,.ct-card>.ct-foot,.ct-card>.ct-rec-tot,.ct-card>.ttl-note{padding-left:0;padding-right:0}
+  .ct-card .ct-sub{margin-left:0;flex-basis:100%;font-size:13px}
+  .ag-g{border:0;border-radius:12px;background:var(--panel)}
+  /* the Desk open-calls block stays a card: it is the page's main answer */
+  .dk .ttl-card.dk-open{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .dk .ttl-card.dk-open + *{border-top:0}
+  .dk .ttl-card{padding:24px 0 0}
+  .dk-howrow.ttl-card{padding:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);min-height:52px}
+  /* glossary: one list, hairlines */
+  .ttl-glossary{gap:0}
+  .ttl-glossary details{border:0;border-top:1px solid var(--line-soft);border-radius:0;background:transparent}
+  .ttl-glossary details:last-child{border-bottom:1px solid var(--line-soft)}
+  .ttl-glossary summary{padding:12px 0;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+  .ttl-glossary summary::after{float:none}
+  .ttl-glossary details>*:not(summary){padding-left:0;padding-right:0}
+  /* tap targets */
+  .ttl-seg{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ttl-seg::-webkit-scrollbar{display:none}
+  .ttl-seg button{min-height:44px;font-size:13px;padding:6px 12px;white-space:nowrap;flex-shrink:0}
+  .ct-tabs{max-width:none}
+  .ct-tabs button{min-height:44px}
+  .ttl-bottom a{min-height:48px;justify-content:center}
+  .dk-h .ttl-link{min-height:44px;padding:0 0 0 12px;margin:-10px 0}
+  p .ttl-link{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
+  .ttl-liq-tabs button{min-height:44px;min-width:52px}
+}

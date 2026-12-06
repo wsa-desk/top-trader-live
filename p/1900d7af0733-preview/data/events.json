@@ -1,0 +1,21 @@
+{
+ "asOf": 1796316600000,
+ "note": "Hand-maintained list of scheduled events that can gap open calls. Each item has its source.",
+ "macro": [
+  {
+   "t": 1796391000000,
+   "label": "US jobs report (NFP)",
+   "note": "Moves every open call, crypto and stock perps alike.",
+   "src": "Desk macro calendar (standing note: NFP 4 Dec 13:30 UK)"
+  }
+ ],
+ "coins": [
+  {
+   "coin": "xyz:MU",
+   "t": 1797541200000,
+   "label": "MU earnings",
+   "note": "Micron fiscal Q1 2027 results, 17 Dec after the US close (call 21:30 UK). Stock perps can gap on results.",
+   "src": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx"
+  }
+ ]
+}

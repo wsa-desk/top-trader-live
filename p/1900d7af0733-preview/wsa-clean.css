@@ -1,0 +1,150 @@
+/* WSA clean layer v1 · 5 Dec 2026 (approved by Renny 21:44 UK, after reviewing a peer site's layout).
+   Loaded LAST on every page except the Watchfloor. Keeps the desk palette (#07090C / #E3B341); changes shape, density and hierarchy only.
+   1 tone steps instead of borders, soft nested radii (28 / 20 / 14 / 12, chips round)
+   2 colour only on money numbers; chips and labels are neutral; one amber call to action
+   3 one big number size, small dim labels
+   4 lists collapse to the top 5 plus an "All N" row that opens in place (wsa-clean.js)
+   5 nav = 4 tabs + More (wsa-clean.js)
+   Everything reads the existing theme variables, so light mode keeps working. Remove the two tags in each page <head>/<body> to revert. */
+:root{--wc-r1:28px;--wc-r2:20px;--wc-r3:14px;--wc-r4:12px;--wc-gap:14px;--wc-ink:var(--hi,#F8FBFF);--wc-dim:var(--muted,#8B9AAB);
+  --wc-s0:var(--bg,#07090C);--wc-s1:var(--panel,#0E1218);--wc-s2:var(--panel2,#12171E);--wc-s3:var(--panel3,#181E26);--wc-cta:var(--enter,#E3B341)}
+html[data-theme="light"]{--wc-cta:#8A5F00}
+
+/* ---------- 1 tone steps, no hairlines ---------- */
+body :is(.card,.crow,.state,.intro,.pill,.lv,.hero,.feed,.stat,.gauge,.take,.ds-card,.ds-hero,.ds-kpis>div,.lb-tile,.lb-pc,.lb-list,.cw-list,.cw-act,.wallet-row,.chart-card,.bk,.home-compass,.compass-strip>div,.lesson,.prov,.cmp-bar,.dials>div){border-color:transparent!important}
+body :is(.card,.state,.intro,.hero,.take,.chart-card,.feed){border-radius:var(--wc-r1);box-shadow:none}
+body :is(.crow,.wallet-row,.ds-card,.ds-hero,.lb-list,.cw-list,.lb-tile,.lb-pc,.pill,.stat,.gauge){border-radius:var(--wc-r2)}
+body :is(.lv,.cw-act,.ds-kpis>div,.bk){border-radius:var(--wc-r3)}
+body :is(.card,.state,.intro,.crow,.pill,.hero,.stat,.wallet-row,.take){background:var(--wc-s1)}
+body :is(.lv,.ds-kpis>div,.cw-act,.bk){background:var(--wc-s2)}
+body :is(.crow-h,.lb-r,.cw-row,.cw-rowh,.lb-hd,th,td,.ds-tabs,.tabs,.cw-pos,.cw-cl,.foot,.sec-h){border-color:transparent!important}
+body :is(.crow-h,.lb-r,.cw-row,tbody tr):hover{background:var(--wc-s2)}
+body .crow{margin:0 0 10px;overflow:hidden}
+body .rows{display:flex;flex-direction:column;gap:0}
+html[data-theme="light"] body :is(.card,.state,.intro,.crow,.pill,.hero,.stat,.wallet-row,.take,.cw-list,.lb-list,.lb-tile,.lb-pc,.ds-card){box-shadow:0 1px 2px rgba(10,15,22,.06),0 0 0 1px rgba(10,15,22,.04)!important}
+body :is(.seg,.ds-seg){border-color:transparent!important;background:var(--wc-s2)!important}
+body :is(input,select,.lb-search){border-color:transparent!important;background:var(--wc-s2)!important;border-radius:var(--wc-r4)}
+body table{border-collapse:separate;border-spacing:0 2px}
+body th{font-weight:500;letter-spacing:0;text-transform:none}
+body .top,body .v4-top{border-bottom-color:transparent!important;background:color-mix(in srgb,var(--wc-s0) 88%,transparent)}
+body .foot{border-top-color:transparent!important}
+
+/* ---------- 2 colour only on money; neutral chips; one amber CTA ---------- */
+body :is(.chip,.badge,.b-hold,.b-trim,.b-closed,.b-long,.b-short,.b-grey,.c-warn,.c-rule,.c-exc,.c-few,.c-early,.s-man,.s-none,.s-late,.s-stale,.cw-new,.lb-b,.lb-pill,.ds-label,.ds-chips a){background:var(--wc-s2)!important;color:var(--wc-dim)!important;border-color:transparent!important;font-weight:500}
+body :is(.s-enter,.b-take){background:var(--wc-cta)!important;color:#07090C!important;font-weight:700}
+html[data-theme="light"] body :is(.s-enter,.b-take){color:#fff!important}
+body :is(.dir,.dir-s,.dir-l){background:transparent!important;color:var(--wc-ink)!important;padding-left:0;padding-right:0;font-weight:600;letter-spacing:.02em}
+body .warnline,body .small.warnline{color:var(--wc-dim)}
+body .warnline::first-letter{color:var(--wc-dim)}
+body .lesson{border-left-color:var(--wc-s3)}
+body .enter{color:var(--wc-ink)}
+body .ctas .follow:not(.fx),body .v4-ctas .v4-follow:not(.fx),body .ttl-cta:not(.alt){background:var(--wc-cta)!important;color:#07090C!important;border-color:transparent!important;font-weight:700}
+html[data-theme="light"] body .ctas .follow:not(.fx),html[data-theme="light"] body .v4-ctas .v4-follow:not(.fx){color:#fff!important}
+body .ctas .follow.fx,body .v4-ctas .v4-follow.fx{background:var(--wc-s2)!important;color:var(--wc-ink)!important;border-color:transparent!important}
+body .btn.primary{background:var(--wc-cta)!important;color:#07090C!important;border-color:transparent!important}
+/* money keeps its colour: .up .down .lv-n .rv, spark lines, P&L cells (untouched) */
+
+/* ---------- 3 one big number size, small dim labels ---------- */
+body :is(.k,.kicker,.ds-label,.pk,.lb-k,.lbl,.stat .k,.state-g .k){font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--wc-dim)}
+body :is(.s,.sub,.note,.small){color:var(--wc-dim)}
+body :is(.stat .v,.state-g .v,.wc-tile .v){font-size:clamp(28px,4.2vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+body h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.025em}
+body .sec-h h2,body main>section>h2{font-size:18px;font-weight:700}
+body main{max-width:1100px}
+
+/* ---------- home hero: first-visit pitch; live numbers come from wsa-clean.js ---------- */
+.wc-hero{margin:4px 0 28px}
+.wc-hero h1{margin:0 0 12px;max-width:16ch;font-size:clamp(32px,6.6vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.02;color:var(--wc-ink)}
+.wc-hero .wc-lede{margin:0 0 22px;max-width:40em;font-size:17px;line-height:1.5;color:var(--wc-dim)}
+.wc-hero .wc-ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.wc-hero .wc-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--wc-cta,#E3B341);color:#07090C;font:650 15px/1 var(--sans,Inter,system-ui,sans-serif);text-decoration:none}
+.wc-hero .wc-cta:hover{filter:brightness(1.06)}
+.wc-hero .wc-cta2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--wc-s1);color:var(--wc-ink);font:600 15px/1 var(--sans,Inter,system-ui,sans-serif);text-decoration:none}
+.wc-hero .wc-cta2:hover{background:var(--wc-s2)}
+.wc-hero .wc-live{margin:0 2px 14px;font-size:13px;color:var(--wc-dim)}
+.wc-hero .wc-live b{font-weight:600;color:var(--wc-ink)}
+.wc-hero .wc-proof{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:14px 0 0;border-top:0;background:transparent;font-size:14px;color:var(--wc-dim)}
+.wc-hero .wc-proof span{white-space:nowrap}
+.wc-hero .wc-proof .up{color:var(--up)}.wc-hero .wc-proof .down{color:var(--down)}
+.wc-on #intro .intro{display:none}
+.wc-on #intro .intro p{font-size:13px;color:var(--wc-dim);margin:0}
+.wc-on #intro .intro b{font-weight:500;color:var(--wc-dim)}
+.wc-on #intro .intro .x{display:none}
+.wc-on #pill{display:none}
+.wc-on.wc-quiet #primary{display:none}
+.wc-on:not(.wc-quiet) #primary{margin-top:8px}
+@media(max-width:560px){
+  .wc-hero{margin:2px 0 22px}
+  .wc-hero h1{max-width:none;font-size:clamp(30px,10.5vw,42px)}
+  .wc-hero .wc-lede{font-size:15px;margin-bottom:18px}
+  .wc-hero .wc-cta{flex:1 1 100%;text-align:center}
+  .wc-hero .wc-cta2{flex:1 1 calc(50% - 10px);text-align:center}
+  .wc-hero .wc-proof{gap:6px 14px;font-size:13px}
+  .wc-hero .wc-proof span{white-space:normal}
+}
+/* More dropdown was clipped on pages (strength.css) that set overflow:hidden on the top bar */
+body .v4-top, body .v4-top-in, body header.top, body .top-in{overflow:visible!important}
+body :is(.v4-nav,nav.nav){flex-wrap:nowrap;overflow:visible}
+.wc-more,.wc-pop{z-index:90}
+/* if a legacy ttl-nav is still injected alongside the v4 bar, hide it so only 4+More shows */
+body:has(.v4-nav) .ttl-nav, body:has(nav.nav) .ttl-nav{display:none!important}
+
+/* ---------- 4 collapsed lists ---------- */
+.wc-more-row{display:flex;justify-content:center;margin:10px 0 4px}
+.wc-more-btn{appearance:none;border:0;cursor:pointer;background:var(--wc-s1);color:var(--wc-ink);font:600 14px/1 var(--sans,Inter,system-ui,sans-serif);padding:14px 22px;border-radius:var(--wc-r2);min-height:44px;width:100%;transition:background .15s}
+.wc-more-btn:hover{background:var(--wc-s2)}
+.wc-more-btn .n{color:var(--wc-dim);font-weight:500;margin-left:6px}
+.wc-collapsed>.wc-hide{display:none!important}
+
+/* ---------- 5 nav: 4 tabs + More ---------- */
+body :is(.nav,.v4-nav){gap:2px}
+body :is(.nav,.v4-nav) a{padding:8px 14px;border-radius:var(--wc-r4);font-weight:500}
+body :is(.nav,.v4-nav) a[aria-current]{background:var(--wc-s2);color:var(--wc-ink)}
+.wc-more{position:relative}
+.wc-more>button{appearance:none;border:0;background:none;color:var(--wc-dim);font:500 15px/1.55 var(--sans,Inter,system-ui,sans-serif);padding:8px 14px;border-radius:var(--wc-r4);cursor:pointer}
+.wc-more>button:hover,.wc-more.open>button,.wc-more.cur>button{background:var(--wc-s2);color:var(--wc-ink)}
+.wc-more>button::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.wc-pop{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;padding:8px;border-radius:var(--wc-r2);background:var(--wc-s1);box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;z-index:80}
+.wc-more.open .wc-pop{display:block}
+.wc-pop a{display:flex!important;align-items:center;gap:8px;padding:11px 12px!important;border-radius:var(--wc-r4)!important;color:var(--wc-ink)!important;text-decoration:none;font-weight:500;background:none}
+.wc-pop a:hover{background:var(--wc-s2)!important}
+.wc-pop a[aria-current]{color:var(--wc-dim)!important}
+.wc-pop hr{border:0;height:6px;margin:0}
+body :is(.bnav,.v4-bnav){grid-template-columns:repeat(6,minmax(0,1fr))!important;border-top-color:transparent!important;background:color-mix(in srgb,var(--wc-s1) 96%,transparent)}
+body :is(.bnav,.v4-bnav) a{font-size:12px;padding:14px 2px}
+body :is(.bnav,.v4-bnav) .wc-more{display:flex}
+body :is(.bnav,.v4-bnav) .wc-more>button{flex:1;padding:14px 2px;font-size:12px;border-radius:0}
+body :is(.bnav,.v4-bnav) .wc-more>button::after{display:none}
+body :is(.nav,.v4-nav) a.wf-link{display:inline-flex;align-items:center;gap:6px}
+body :is(.bnav,.v4-bnav) a.wf-link{display:flex;align-items:center;justify-content:center;gap:4px}
+.wc-hero .wc-cta-wf{gap:8px}
+@media(max-width:480px){
+  body :is(.bnav,.v4-bnav) a, body :is(.bnav,.v4-bnav) .wc-more>button{font-size:11px;padding:12px 1px}
+  body :is(.bnav,.v4-bnav) .wf-dot{display:none!important}
+}
+
+body :is(.bnav,.v4-bnav) .wc-pop{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));top:auto;min-width:0}
+
+/* ---------- wallet rows: grade chips + changes log ---------- */
+.wc-grade{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font:600 11.5px/1 var(--sans,Inter,system-ui,sans-serif);background:var(--wc-s2);color:var(--wc-dim);white-space:nowrap;vertical-align:middle}
+.wc-grade.pr{color:var(--wc-ink)}
+.wc-chg{display:grid;gap:8px}
+.wc-chg-row{display:grid;grid-template-columns:104px 112px 1fr;gap:6px 16px;align-items:baseline;padding:14px 18px;border-radius:var(--wc-r2);background:var(--wc-s1)}
+.wc-chg-row .d{color:var(--wc-dim);font-size:13px;font-variant-numeric:tabular-nums}
+.wc-chg-row .w{font-weight:600;color:var(--wc-ink);text-decoration:none}
+.wc-chg-row .w:hover{text-decoration:underline}
+.wc-chg-row .a b{font-weight:600;color:var(--wc-ink)}
+.wc-chg-row .a .arrow{color:var(--wc-dim);margin:0 4px}
+.wc-chg-row .why{grid-column:3;color:var(--wc-dim);font-size:14px;line-height:1.45}
+.wc-chg-row .chip{margin-right:8px}
+@media(max-width:640px){.wc-chg-row{grid-template-columns:1fr;gap:4px;padding:14px 16px}.wc-chg-row .why{grid-column:1}}
+.wc-filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.wc-filters button{appearance:none;border:0;cursor:pointer;background:var(--wc-s1);color:var(--wc-dim);font:500 13px/1 var(--sans,Inter,system-ui,sans-serif);padding:10px 14px;border-radius:var(--wc-r4)}
+.wc-filters button[aria-pressed=true]{background:var(--wc-s3);color:var(--wc-ink)}
+/* mobile More sheet: left-aligned rows, no inherited indicator marks */
+.wc-pop a::before,.wc-pop a::after{display:none!important;content:none!important}
+body :is(.bnav,.v4-bnav) .wc-pop a{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;font-size:15px!important;height:auto!important;min-height:0!important;padding:13px 16px!important;gap:10px}
+body :is(.bnav,.v4-bnav) .wc-pop{padding:8px;display:none}
+body :is(.bnav,.v4-bnav) .wc-more.open .wc-pop{display:block}
+.wc-foot{margin:18px 0 6px}
+.wc-foot a{color:var(--wc-ink);font-weight:600}

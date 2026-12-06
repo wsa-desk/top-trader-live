@@ -1,0 +1,140 @@
+{
+ "(a) Capitulation seen": {
+  "hits": 2,
+  "testable": 2,
+  "false_alarms": 2,
+  "verdict": "KEEP"
+ },
+ "(b) Absorption seen": {
+  "hits": 2,
+  "testable": 3,
+  "false_alarms": 3,
+  "verdict": "DETAILS (false alarms 3 > hits 2)"
+ },
+ "(c) Trend repair": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 7,
+  "verdict": "DETAILS (false alarms 7 > hits 3)"
+ },
+ "Price family vote": {
+  "hits": 2,
+  "testable": 3,
+  "false_alarms": 1,
+  "verdict": "KEEP"
+ },
+ "BASELINE wk close>20W SMA after -50%": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 2,
+  "verdict": "KEEP"
+ },
+ "I1 RLI spike (C1)": {
+  "hits": 2,
+  "testable": 3,
+  "false_alarms": 11,
+  "verdict": "DETAILS (false alarms 11 > hits 2)"
+ },
+ "I2 MVRV <=p10": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 0,
+  "verdict": "KEEP"
+ },
+ "I3 STH-MVRV <=p10": {
+  "hits": 2,
+  "testable": 2,
+  "false_alarms": 3,
+  "verdict": "DETAILS (false alarms 3 > hits 2)"
+ },
+ "I4 Supply-in-profit <=p10": {
+  "hits": 2,
+  "testable": 2,
+  "false_alarms": 2,
+  "verdict": "KEEP"
+ },
+ "I5 SOPR7 reclaim 1 (7d)": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 6,
+  "verdict": "DETAILS (false alarms 6 > hits 3)"
+ },
+ "I6 Reclaim STH cost basis": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 5,
+  "verdict": "DETAILS (false alarms 5 > hits 3)"
+ },
+ "I7 Reclaim True Market Mean": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 3,
+  "verdict": "KEEP"
+ },
+ "I8 Miner rev < prod cost": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 3,
+  "verdict": "KEEP"
+ },
+ "I9 Price family (200W+Mayer)": {
+  "hits": 2,
+  "testable": 3,
+  "false_alarms": 1,
+  "verdict": "KEEP"
+ },
+ "I10 NFCI 13w chg <0": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 8,
+  "verdict": "DETAILS (false alarms 8 > hits 3)"
+ },
+ "I11 Net liq 13w chg >0": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 11,
+  "verdict": "DETAILS (false alarms 11 > hits 3)"
+ },
+ "I12 Broad USD 13w < -2%": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 8,
+  "verdict": "DETAILS (false alarms 8 > hits 3)"
+ },
+ "I13 SOFR-IORB >= +5bp": {
+  "hits": 1,
+  "testable": 2,
+  "false_alarms": 5,
+  "verdict": "DETAILS (lit at < 2 of 3 bear lows)"
+ },
+ "I14 Stablecoin 90d issuance turns >0": {
+  "hits": 2,
+  "testable": 2,
+  "false_alarms": 1,
+  "verdict": "KEEP"
+ },
+ "I15 DVOL >= trailing p90": {
+  "hits": 1,
+  "testable": 1,
+  "false_alarms": 4,
+  "verdict": "DETAILS (testable at < 2 bear lows)"
+ },
+ "I16 CFTC lev funds net <= p10": {
+  "hits": 2,
+  "testable": 2,
+  "false_alarms": 1,
+  "verdict": "KEEP"
+ },
+ "I17 Binance funding 7d <0": {
+  "hits": 1,
+  "testable": 1,
+  "false_alarms": 6,
+  "verdict": "DETAILS (testable at < 2 bear lows)"
+ },
+ "I18 US M2 26w RoC >0 & rising": {
+  "hits": 3,
+  "testable": 3,
+  "false_alarms": 19,
+  "verdict": "DETAILS (false alarms 19 > hits 3)"
+ }
+}

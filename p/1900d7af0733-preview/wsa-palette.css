@@ -1,0 +1,11 @@
+/* WSA visual layer · PALETTE (5 Dec 2026). Restrained: neutral surfaces + text, ONE brand accent (amber), green/red only for long/short and up/down.
+   NOT loaded on the watchfloor (its colours stay as they are). Variable overrides here; literal colours are remapped by apply_visual_layer.py. */
+:root{
+  --wsa-up:#34D399;--wsa-down:#F0605D;--wsa-accent:#E3B341;
+  --up:var(--wsa-up);--long:var(--wsa-up);--ok:var(--wsa-up);--ds-up:var(--wsa-up);--long-bar:#22A579;--long-dim:rgba(52,211,153,.12);--ds-up-dim:rgba(52,211,153,.12);--up-dim:rgba(52,211,153,.12);--long-fill:#0B2A21;
+  --down:var(--wsa-down);--short:var(--wsa-down);--burgundy:var(--wsa-down);--burgundy-2:#F58885;--ds-down:var(--wsa-down);--short-bar:#C2494A;--short-dim:rgba(240,96,93,.14);--ds-down-dim:rgba(240,96,93,.14);--down-dim:rgba(240,96,93,.14);--short-fill:#331517;
+  --enter:var(--wsa-accent);--ds-accent:var(--wsa-accent);
+  --muted:#8B9AAB;--sub:#8B9AAB;--ds-muted:#8B9AAB;
+}
+
+.st-heat td.c{color:#F3F6FA!important}

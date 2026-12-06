@@ -1,0 +1,69 @@
+/* WSA design system v1 ("Terminal App"): Nansen / FOMO app feel in the desk's own palette.
+   Tokens map onto theme.css so the whole site can adopt it page by page.
+   Palette  bg #07090C · surface #0E1218 / #12171E / #181E26 · hairline #1E252E · text #E6EDF3 · muted #8B9AAB
+            up #34D399 · down #F0605D · accent #E3B341 (freshness / flags only)
+   Type     Inter (UI, 12/14/16/20/28/40) + IBM Plex Mono (every figure, address, time)
+   Shape    20px cards, 14px inset tiles, full-pill chips, 8px grid, hairline borders, no shadows
+   Parts    ds-card ds-hero ds-kpis ds-seg ds-tabs ds-chips ds-pill ds-avatar ds-coin ds-split ds-live ds-spark ds-empty ds-textbtn
+   App shell: add class "ds-app" to <body> -> left sidebar nav on desktop, bottom tab bar on mobile. */
+:root{
+  --ds-bg:var(--bg,#07090C);--ds-surface:var(--panel,#0E1218);--ds-surface-2:var(--panel2,#12171E);--ds-surface-3:var(--panel3,#181E26);--ds-inset:var(--inset,#0A0D11);
+  --ds-line:var(--line,#1E252E);--ds-line-2:var(--line2,#2A3340);--ds-text:var(--text,#E6EDF3);--ds-hi:var(--hi,#F8FBFF);--ds-muted:var(--muted,#8B9AAB);
+  --ds-up:#34D399;--ds-up-dim:rgba(52,211,153,.12);--ds-down:#F0605D;--ds-down-dim:rgba(240,96,93,.14);--ds-accent:#E3B341;
+  --ds-radius-lg:20px;--ds-radius:14px;--ds-sidebar:232px;
+  --ds-font:"Inter",system-ui,-apple-system,sans-serif;--ds-mono:"Inter",system-ui,sans-serif;
+}
+/* ---- app shell (opt-in) ---- */
+@media(min-width:1100px){
+  body.ds-app{padding-left:var(--ds-sidebar)}
+  body.ds-app .ttl-top{position:fixed;left:0;top:0;bottom:0;width:var(--ds-sidebar);z-index:40;border-bottom:0;border-right:1px solid var(--ds-line);background:#080B0F;backdrop-filter:none;display:flex;flex-direction:column}
+  body.ds-app .ttl-top-in{flex-direction:column;align-items:stretch;height:auto;padding:24px 16px;gap:24px;max-width:none;flex:1}
+  body.ds-app .ttl-brand{flex-direction:column;align-items:flex-start;gap:4px}
+  body.ds-app .ttl-brand .sep{display:none}
+  body.ds-app .ttl-nav{display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:0}
+  body.ds-app .ttl-nav a{padding:12px 14px;border-radius:12px;font-size:14px}
+  body.ds-app .ttl-nav a[aria-current=page]{background:var(--ds-surface-3);box-shadow:inset 0 0 0 1px var(--ds-line-2)}
+  body.ds-app .ttl-nav a[aria-current=page]::after{display:none}
+  body.ds-app .ttl-meta{margin-top:auto;flex-direction:column;align-items:flex-start;gap:8px}
+  body.ds-app .ttl-status{display:none}
+}
+/* ---- components ---- */
+.up{color:var(--ds-up)}.dn{color:var(--ds-down)}.mut{color:var(--ds-muted)}
+.ds-label{display:block;color:var(--ds-muted);font:500 12px/1.4 var(--ds-font);margin-bottom:4px}
+.ds-hero{background:linear-gradient(180deg,#0F151C 0%,var(--ds-surface) 100%);border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);padding:20px;display:grid;gap:16px}
+.ds-seg{display:inline-flex;background:var(--ds-inset);border:1px solid var(--ds-line);border-radius:999px;padding:3px}
+.ds-seg button{border:0;background:none;color:var(--ds-muted);font:600 12px/1 var(--ds-font);padding:8px 14px;border-radius:999px;cursor:pointer;transition:background var(--t),color var(--t)}
+.ds-seg button[aria-selected=true]{background:var(--ds-surface-3);color:var(--ds-hi);box-shadow:inset 0 0 0 1px var(--ds-line-2)}
+.ds-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ds-kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ds-kpis>div{background:var(--ds-inset);border:1px solid var(--ds-line);border-radius:var(--ds-radius);padding:12px 14px;min-width:0}
+.ds-kpis b{display:block;font:600 20px/1.2 var(--ds-mono);color:var(--ds-hi);white-space:nowrap}
+.ds-kpis small{display:block;margin-top:4px;font:500 12px/1.4 var(--ds-mono);overflow-wrap:anywhere}
+.ds-split{height:6px;border-radius:999px;background:var(--ds-line);overflow:hidden;margin-top:8px;display:flex}
+.ds-split i{display:block;height:100%}.ds-split .l{background:var(--ds-up)}.ds-split .s{background:var(--ds-down)}
+.ds-live{display:inline-flex;gap:8px;align-items:center;color:var(--ds-muted);font:500 12px/1.4 var(--ds-mono)}
+.ds-live i{width:8px;height:8px;border-radius:50%;background:var(--ds-up);display:inline-block;box-shadow:0 0 8px var(--ds-up)}
+.ds-live.stale i{background:var(--ds-accent);box-shadow:0 0 8px var(--ds-accent)}
+.ds-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 16px/1.4 var(--ds-font);color:#07090C}
+.ds-avatar.big{width:64px;height:64px;font-size:28px}
+.ds-coin{flex:none;position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px var(--ring,var(--ds-line-2));overflow:hidden;margin:2px}
+.ds-coin b{font:700 12px/1.4 var(--ds-font);color:#E6EDF3;letter-spacing:-.02em}
+.ds-coin img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0E1218}
+.ds-coin.lb img{inset:15%;width:70%;height:70%;background:transparent}
+.r{text-align:right}
+.ds-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ds-chips a{padding:6px 12px;border-radius:999px;border:1px solid var(--ds-line-2);background:var(--ds-inset);color:var(--ds-text);font:600 12px/1.4 var(--ds-font);text-decoration:none;transition:border-color var(--t)}
+.ds-chips a:hover{border-color:var(--ds-hi)}.ds-chips a::after{content:" ↗";color:var(--ds-muted);font-weight:500}
+.ds-card{background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);overflow:hidden}
+.ds-tabs{display:flex;gap:4px;padding:8px 12px 0;border-bottom:1px solid var(--ds-line);overflow-x:auto}
+.ds-tabs button{border:0;background:none;color:var(--ds-muted);font:600 14px/1.4 var(--ds-font);padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.ds-tabs button[aria-selected=true]{color:var(--ds-hi);border-bottom-color:var(--ds-hi)}
+.ds-tabs i{font:600 12px/1.4 var(--ds-mono);font-style:normal;background:var(--ds-surface-3);border-radius:999px;padding:2px 8px;margin-left:4px}
+.ds-textbtn{background:none;border:0;color:var(--ds-text);font:600 12px/1.4 var(--ds-font);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ds-pill{font:700 12px/1.4 var(--ds-mono);padding:2px 8px;border-radius:999px}
+.ds-pill.Long{background:var(--ds-up-dim);color:var(--ds-up)}.ds-pill.Short{background:var(--ds-down-dim);color:var(--ds-down)}
+.ds-empty{padding:32px 20px;color:var(--ds-muted);font:500 14px/1.4 var(--ds-font)}
+
+/* app shell: the old per-page feed chips and status line are replaced by ds-live on the page */
+body.ds-app .ttl-health,body.ds-app #healthChip,body.ds-app #chip,body.ds-app .ttl-status{display:none!important}
+[hidden]{display:none!important}

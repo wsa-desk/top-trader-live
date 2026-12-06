@@ -1,0 +1,16 @@
+/* Method page, scan layout (30 Nov, round 6) */
+.mx-sec{max-width:760px}
+.mx-h{font:600 20px/1.3 var(--sans,Inter,sans-serif);color:#E6EDF3;margin:0 0 4px}
+.mx-lead{font:400 16px/1.5 var(--sans,Inter,sans-serif);color:#8B9AAB;margin:0 0 12px}
+.mx-list{list-style:none;margin:0;padding:0;border-top:1px solid #1E252E}
+.mx-list li{position:relative;padding:8px 0 8px 20px;border-bottom:1px solid #1E252E;font:400 14px/1.5 var(--sans,Inter,sans-serif);color:#C5CDD6}
+.mx-list li::before{content:"";position:absolute;left:4px;top:16px;width:6px;height:2px;background:#8B9AAB}
+.mx-list b,.mx-gloss b{font-weight:600;color:#E6EDF3}
+.mx-gloss{margin:0;border-top:1px solid #1E252E}
+.mx-row{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid #1E252E}
+.mx-row dt{font:500 12px/1.6 var(--mono,"Inter",system-ui,sans-serif);letter-spacing:.04em;text-transform:uppercase;color:#E6EDF3}
+.mx-row dd{margin:0;font:400 14px/1.5 var(--sans,Inter,sans-serif);color:#C5CDD6}
+@media (max-width:600px){
+  .mx-h{font-size:20px}.mx-lead{font-size:14px}
+  .mx-row{grid-template-columns:1fr;gap:2px}
+}

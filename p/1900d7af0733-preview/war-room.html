@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en" data-page="war-room">
+<head><!--wsa-theme--><script>(function(){var d=document.documentElement,t='dark';try{var s=localStorage.getItem('wsa-theme');if(s==='light'||s==='dark')t=s}catch(e){}d.setAttribute('data-theme',t);d.style.colorScheme=t})();</script><script src="wsa-theme.js?v=3"></script><!--/wsa-theme-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07090C">
+<title>Watchfloor · Wall Street Alpha Trading Desk</title>
+<style>
+:root{--bg:#07090C;--card:#0E1217;--card2:#121820;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--txt:#E6E8EB;--mut:#8A929C;--dim:#5A626C;
+--up:#00FF9C;--dn:#FF6A00;--ac:#FFD60A;--red:#FF3B4E;--r:12px;--mono:"Inter",system-ui,sans-serif;--sans:Inter,system-ui,sans-serif;
+--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:inherit}
+/* background: drifting grid + scanline */
+.bg{position:fixed;inset:-80px;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,214,10,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,214,10,.035) 1px,transparent 1px);background-size:40px 40px;animation:drift 40s linear infinite}
+@keyframes drift{to{transform:translate(40px,40px)}}
+.scan{position:fixed;left:0;right:0;top:0;height:140px;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,255,156,.035) 60%,rgba(0,255,156,.07) 98%,transparent);animation:scan 9s linear infinite}
+@keyframes scan{from{transform:translateY(-160px)}to{transform:translateY(110vh)}}
+.vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(0,0,0,.55))}
+.app{position:relative;z-index:1;height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;padding:10px 12px}
+/* top bar */
+.top{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;font-size:12px;white-space:nowrap}
+.brand img{width:24px;height:24px;border-radius:6px}
+.brand b{color:var(--ac)}
+.desk-links{display:flex;gap:6px;align-items:center}
+.desk-links a{color:var(--mut);text-decoration:none;font:600 11px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);border-radius:9px;padding:6px 10px;white-space:nowrap;transition:transform .15s var(--spring),border-color .2s,color .2s,background .2s}
+.desk-links a:hover{color:var(--txt);border-color:var(--ac);background:var(--card2);transform:translateY(-1px)}
+
+.hb{position:relative;width:10px;height:10px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up)}
+.hb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--up);animation:ripple 1.6s var(--ease) infinite}
+.hb.stale{background:var(--ac);box-shadow:0 0 10px var(--ac)}.hb.stale::after{border-color:var(--ac)}
+.hb.bad{background:var(--red);box-shadow:0 0 10px var(--red)}.hb.bad::after{border-color:var(--red)}
+.hb.kick{animation:kick .5s var(--spring)}
+@keyframes ripple{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}
+@keyframes kick{40%{transform:scale(1.7)}}
+.clock{font:600 15px/1.4 var(--mono);color:var(--txt);letter-spacing:.04em}
+.clock small{color:var(--mut);font-size:11px;margin-left:4px}
+.health{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card2);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--mut);white-space:nowrap}
+.chip b{color:var(--txt);font:500 11px/1.4 var(--mono)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--up)}
+.chip.delayed i{background:var(--ac)}.chip.stale i,.chip.unavail i{background:var(--red)}
+.chip.delayed{color:var(--ac)}.chip.stale,.chip.unavail{color:var(--red)}
+.btn{font:600 11px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--txt);background:var(--card2);border:1px solid var(--line2);border-radius:9px;padding:6px 10px;cursor:pointer;transition:transform .15s var(--spring),border-color .2s,background .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--ac)}.btn:active{transform:scale(.96)}
+.btn.armed{background:rgba(0,255,156,.12);border-color:var(--up);color:var(--up);box-shadow:0 0 16px rgba(0,255,156,.25)}
+.btn.ghost{background:transparent}
+.pbar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--ac),var(--up));transform-origin:left;transform:scaleX(0)}
+.pbar.run{animation:pfill linear forwards}@keyframes pfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* compass strip */
+.strip{display:grid;grid-template-columns:300px 1fr 360px;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
+.card h3{margin:0;font:600 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.dialc{padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.dial{width:112px;flex:none}
+.dial .arcL{stroke:var(--up)}.dial .arcS{stroke:var(--dn)}
+.needle{transform-origin:70px 70px;transition:transform 1.6s var(--spring)}
+.needle-wob{transform-origin:70px 70px;animation:wob 4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(.8deg)}}
+.dialtxt{min-width:0;flex:1}.dialtxt .big{font:600 16px/1.4 var(--mono);white-space:nowrap}.dialtxt .sub{color:var(--mut);font-size:11px;line-height:1.3}
+.sel{background:var(--card2);color:var(--txt);border:1px solid var(--line2);border-radius:8px;font:500 11px/1.4 var(--sans);padding:3px 6px;margin-top:6px}
+.chips{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap}
+.bchip{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);font-size:12px;cursor:pointer;opacity:0;transform:scale(0);animation:pop .55s var(--spring) forwards}
+.bchip .ar{color:var(--mut)}.bchip .ok{font-weight:600}
+.bchip.on{border-color:var(--ac);box-shadow:0 0 0 1px rgba(255,214,10,.3) inset}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.barb{font-size:11px;color:var(--mut)}
+.barb .tr{height:6px;border-radius:4px;background:rgba(255,106,0,.55);overflow:hidden;margin-top:4px}
+.barb .tr i{display:block;height:100%;background:var(--up);transform-origin:left;transition:transform 1.2s var(--ease)}
+.sparkc{padding:10px 12px}
+.sparkc .hd{display:flex;justify-content:space-between;align-items:baseline}
+.sparkc .px{font:600 18px/1.4 var(--mono)}
+.spark{width:100%;height:58px;display:block;margin-top:4px;overflow:visible}
+@keyframes pop{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+/* main columns */
+.cols{display:grid;grid-template-columns:270px 1fr 400px;gap:10px;min-height:0}
+.col{display:flex;flex-direction:column;min-height:0}
+.colh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.colh .ct{margin-left:auto;color:var(--mut);font:500 11px/1.4 var(--mono)}
+.scroll{overflow:auto;min-height:0;flex:1;padding:8px;scrollbar-width:thin;scrollbar-color:#222 transparent}
+/* wallet cards */
+.w{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;cursor:pointer;position:relative;transition:transform .25s var(--ease),border-color .3s,box-shadow .3s,background .3s;opacity:1;animation:rise .5s var(--ease) both}
+.w:hover{transform:translateY(-2px);border-color:var(--line2)}
+.w .nm{display:flex;align-items:center;gap:6px;font-weight:600}
+.w .tier{font:600 11px/1.4 var(--sans);letter-spacing:.04em;color:var(--ac);border:1px solid rgba(255,214,10,.35);border-radius:5px;padding:1px 4px}.w .caller,.caller{font:600 11px/1.4 var(--sans);letter-spacing:.06em;color:var(--up);border:1px solid rgba(0,255,156,.4);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.w .st{width:6px;height:6px;border-radius:50%;background:var(--up);margin-left:auto}.w .st.e{background:var(--red)}.w .st.c{background:var(--ac)}
+.w .gross{font:600 15px/1.4 var(--mono);margin-top:2px}.w .gross small{font:400 11px/1.4 var(--sans);color:var(--mut);margin-left:4px}
+.w .last{font-size:11px;color:var(--mut);margin-top:4px;display:flex;gap:6px;align-items:center}
+.w .last .ago{margin-left:auto;font-family:var(--mono);color:var(--txt)}
+.w .pp{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.pill{font:500 11px/1.4 var(--mono);border-radius:6px;padding:2px 5px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.pill.L{color:var(--up);border-color:rgba(0,255,156,.25)}.pill.S{color:var(--dn);border-color:rgba(255,106,0,.25)}
+.w.glow{opacity:1;animation:wglow 2.4s var(--ease) 3}
+.w.ready:not(.glow){animation:none;opacity:1;transform:none}
+.w.hot::before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.w.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 0 18px rgba(255,214,10,.2);background:linear-gradient(180deg,rgba(255,214,10,.08),var(--card2))}
+.w-open{margin-left:4px;font:700 11px/1.4 var(--sans);color:var(--mut);background:transparent;border:1px solid var(--line2);border-radius:6px;padding:0 5px;height:18px;line-height:16px;cursor:pointer;transition:border-color .2s,color .2s}
+.w-open:hover{color:var(--txt);border-color:var(--ac)}
+.w .nm .st{margin-left:auto}
+@keyframes wglow{0%,100%{box-shadow:0 0 0 rgba(255,214,10,0)}35%{box-shadow:0 0 22px rgba(255,214,10,.45),0 0 0 1px var(--ac) inset}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* tape */
+.filters{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.fb{font:600 11px/1.4 var(--sans);letter-spacing:.06em;padding:4px 8px;border-radius:7px;border:1px solid var(--line2);background:transparent;color:var(--mut);cursor:pointer;transition:all .2s}
+.fb.on{color:var(--bg);background:var(--ac);border-color:var(--ac)}
+.newpill{position:absolute;left:50%;top:94px;transform:translate(-50%,-20px);opacity:0;z-index:5;background:var(--ac);color:#000;font:700 11px/1.4 var(--sans);border-radius:999px;padding:5px 12px;border:0;cursor:pointer;transition:all .35s var(--spring);pointer-events:none}
+.newpill.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.ev{display:grid;grid-template-columns:76px 64px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);margin-bottom:6px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s var(--ease),border-color .2s}
+.ev:hover{transform:translateX(3px);border-color:var(--line2)}
+.ev.in{animation:slidein .7s var(--ease) both}
+.ev.fresh::after{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;box-shadow:0 0 0 1px var(--ac) inset;background:linear-gradient(90deg,rgba(255,214,10,.16),transparent 60%);animation:flash 2.2s ease-out forwards}
+@keyframes slidein{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.ev .tm{font:500 12px/1.4 var(--mono)}.ev .tm small{display:block;color:var(--mut);font-size:11px}
+.act{font:700 11px/1.4 var(--sans);letter-spacing:.04em;border-radius:6px;padding:4px 0;text-align:center;border:1px solid}
+.act.OPEN{color:var(--ac);border-color:rgba(255,214,10,.45);background:rgba(255,214,10,.08)}
+.act.CLOSE{color:#C9CED6;border-color:var(--line2);background:rgba(255,255,255,.04)}
+.act.FLIP{color:#fff;border-color:#B48CFF;background:rgba(180,140,255,.14)}
+.act.ADD,.act.TRIM{color:var(--mut);border-color:var(--line2)}
+.ev .what{min-width:0}.ev .what .l1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .what .l2{color:var(--mut);font-size:11px;font-family:var(--mono)}
+.sd.L{color:var(--up)}.sd.S{color:var(--dn)}
+.ev .amt{text-align:right;font:600 13px/1.4 var(--mono)}.ev .amt small{display:block;color:var(--mut);font:400 11px/1.4 var(--mono)}
+.demo{font:700 11px/1.4 var(--sans);color:#000;background:#B48CFF;border-radius:4px;padding:1px 4px;margin-left:6px}
+.empty{color:var(--mut);text-align:center;padding:30px 10px;font-size:12px}
+/* calls */
+.call{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;position:relative;opacity:0;animation:rise .5s var(--ease) forwards;transition:border-color .3s}
+.call .r1{display:flex;align-items:center;gap:8px}
+.call .cn{font-weight:700;font-size:14px}.call .age{color:var(--mut);font:400 11px/1.4 var(--mono);margin-left:auto}
+.call .rv{font:600 20px/1.4 var(--mono)}
+.call .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;font-size:11px;color:var(--mut)}
+.call .grid b{display:block;font:500 12px/1.4 var(--mono);color:var(--txt)}
+.call svg{width:100%;height:46px;display:block;margin-top:6px;overflow:visible}
+.call.near{border-color:var(--red);animation:rise .5s var(--ease) forwards,nearp 1.4s ease-in-out infinite}
+@keyframes nearp{50%{box-shadow:0 0 0 1px var(--red) inset,0 0 22px rgba(255,59,78,.35)}}
+.flag{position:absolute;top:8px;right:8px;font:700 11px/1.4 var(--sans);letter-spacing:.04em;border-radius:5px;padding:2px 6px}
+.flag.near{background:var(--red);color:#fff}.flag.beyond{background:var(--ac);color:#000}
+.call a.post{font-size:11px;color:var(--mut);text-decoration:none;border-bottom:1px dotted}
+/* footer */
+.foot{display:flex;gap:14px;color:var(--dim);font-size:11px;padding:0 4px;align-items:center}
+.foot .r{margin-left:auto}
+/* zoom layer */
+.zoom{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.zoom .scrim{position:absolute;inset:0;background:rgba(4,6,8,.72);backdrop-filter:blur(3px);opacity:0;transition:opacity .45s var(--ease)}
+.zoom.open{pointer-events:auto}.zoom.open .scrim{opacity:1}
+.zpanel{position:relative;width:min(1100px,92vw);max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:18px 20px;transform-origin:0 0;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.zpanel .x{position:absolute;top:12px;right:12px}
+.zh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.zh .t{font-size:18px;font-weight:700}
+.zbadges{display:flex;gap:6px;margin-left:auto;margin-right:96px;flex-wrap:wrap}
+.zsum{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}
+.zsum div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11px;color:var(--mut);opacity:0;animation:rise .45s var(--ease) forwards}
+.zsum b{display:block;font:600 14px/1.4 var(--mono);color:var(--txt);margin-top:2px}
+.zchart{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.zchart svg{width:100%;height:230px;display:block;overflow:visible}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s var(--ease) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.popn{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:popsvg .55s var(--spring) forwards}
+@keyframes popsvg{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.tip{transform-box:view-box;transform:scale(0);animation:popsvg .6s var(--spring) forwards}
+.ftab{width:100%;border-collapse:separate;border-spacing:0 3px;margin-top:12px;font-size:12px}
+.ftab th{font:600 11px/1.4 var(--sans);letter-spacing:.04em;color:var(--mut);text-align:right;padding:4px 10px;text-transform:uppercase}
+.ftab th:first-child,.ftab td:first-child{text-align:left}
+.ftab td{font-family:var(--mono);text-align:right;padding:6px 10px;background:var(--card2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s,transform .2s var(--ease)}
+.ftab td:first-child{border-left:1px solid var(--line);border-radius:8px 0 0 8px}.ftab td:last-child{border-right:1px solid var(--line);border-radius:0 8px 8px 0}
+.ftab tr.fr{opacity:0;animation:rise .4s var(--ease) forwards}
+.ftab tr.fr:hover td{background:#18202a}.ftab tr.fr:hover td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
+.zlist .ev{grid-template-columns:76px 64px 1fr auto}
+.toastw{position:fixed;bottom:40px;right:16px;z-index:30;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--card2);border:1px solid var(--ac);border-radius:12px;padding:10px 14px;min-width:260px;box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 24px rgba(255,214,10,.2);animation:tin .5s var(--spring) both}
+.toast.out{animation:tout .4s var(--ease) forwards}
+.toast .h{font:700 11px/1.4 var(--sans);letter-spacing:.04em;color:var(--ac)}
+@keyframes tin{from{opacity:0;transform:translateX(40px) scale(.9)}}@keyframes tout{to{opacity:0;transform:translateX(40px)}}
+@media (max-width:1500px){.cols{grid-template-columns:230px 1fr 350px}.strip{grid-template-columns:330px minmax(0,1fr) 260px}.dial{width:96px}.dialtxt .big{font-size:15px}.dialtxt .sub{font-size:11px}}
+@media (max-width:1100px){html,body{overflow:auto}.app{height:auto}.cols,.strip{grid-template-columns:1fr}.scroll{max-height:70vh}.health{margin-left:0}.top{flex-wrap:wrap}.zsum{grid-template-columns:repeat(3,1fr)}}
+.music{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.music-btn{display:inline-flex;align-items:center;gap:7px;min-height:32px}
+.music-btn .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;width:14px}
+.music-btn .eq i{display:block;width:2px;height:3px;border-radius:1px;background:currentColor;transform-origin:bottom center}
+.music-btn.on{border-color:var(--ac);color:var(--txt)}
+.music-btn.on .eq i{background:var(--ac);animation:eq .72s ease-in-out infinite alternate}
+.music-btn.on .eq i:nth-child(2){animation-duration:.54s;animation-delay:.08s}
+.music-btn.on .eq i:nth-child(3){animation-duration:.86s;animation-delay:.14s}
+.music-btn.on .eq i:nth-child(4){animation-duration:.6s;animation-delay:.03s}
+@keyframes eq{from{height:3px}to{height:12px}}
+#musicVol{width:72px;height:24px;margin:0;padding:0;accent-color:var(--ac);cursor:pointer;background:transparent}
+@media (max-width:1100px){.music-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}#musicVol{width:56px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bg,.scan{animation:none!important}.draw{stroke-dashoffset:0}}
+</style>
+<link rel="stylesheet" href="v4chrome.css?v=d4"><script defer src="v4chrome.js?v=d4"></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="wsa-type.css?v=1">
+<!--wsa-theme--><link rel="stylesheet" href="wsa-light-war-room.css?v=1"><link rel="stylesheet" href="wsa-theme.css?v=1"><!--/wsa-theme-->
+<link rel="stylesheet" href="wsa-clean.css?v=k4">
+</head>
+<body>
+<div class="bg"></div><div class="scan"></div><div class="vig"></div>
+<div class="app">
+  <header class="top">
+    <div class="brand"><img src="logo-mark.png" alt=""><span>WSA <b>WATCHFLOOR</b></span><span class="hb" id="hb" title="Feed heartbeat"></span></div>
+    <nav class="desk-links" aria-label="Back to the desk"><a href="index.html">← Desk</a><a href="t/core.html">Core</a></nav>
+    <div class="clock" id="clock">--:--:--<small>UK</small></div>
+    <div class="health" id="health"></div>
+    <button class="btn" id="arm" title="Sound + toast on Open / Close / Flip, max one per 30s">🔈 Arm pings</button>
+    <button class="btn ghost" id="test" title="Play a test ping">Test</button>
+    <div class="music" id="music">
+      <button type="button" class="btn music-btn" id="musicBtn" aria-pressed="false" title="Dark lofi floor ambience, loops while on">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="music-lbl">Lo-fi</span>
+      </button>
+      <input type="range" id="musicVol" min="0" max="100" value="35" step="1" aria-label="Music volume">
+      <audio id="musicEl" preload="none" loop playsinline>
+        <source src="watchfloor-lofi.ogg" type="audio/ogg">
+        <source src="watchfloor-lofi.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+    <div class="pbar" id="pbar"></div>
+  </header>
+  <section class="strip">
+    <div class="card dialc">
+      <svg class="dial" viewBox="0 0 140 84" aria-label="Graded book long/short dial">
+        <path d="M12 70 A58 58 0 0 1 128 70" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10" stroke-linecap="round"/>
+        <path id="arcL" class="arcL" d="M12 70 A58 58 0 0 1 128 70" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.6s var(--ease)"/>
+        <g id="ticks"></g>
+        <g class="needle-wob"><g class="needle" id="needle" style="transform:rotate(-90deg)"><line x1="70" y1="70" x2="70" y2="20" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round"/><circle cx="70" cy="70" r="5" fill="#FFD60A"/></g></g>
+        <text x="8" y="83" fill="#FF6A00" font-size="8" font-family="Inter">SHORT</text><text x="110" y="83" fill="#00FF9C" font-size="8" font-family="Inter">LONG</text>
+      </svg>
+      <div class="dialtxt"><h3>Graded book</h3><div class="big num"><span id="dL" style="color:var(--up)">–</span> <span style="color:var(--dim)">/</span> <span id="dS" style="color:var(--dn)">–</span></div><div class="sub" id="dialSub">loading…</div>
+        <select class="sel" id="dialSel" aria-label="Compass coin"><option value="">All coins</option></select></div>
+    </div>
+    <div class="card chips"><div style="display:flex;align-items:center"><h3>Book by coin · whale long vs short</h3><span class="chip" style="margin-left:auto" id="cmpAge">–</span></div>
+      <div class="chiprow" id="cmpChips"></div><div class="bars" id="cmpBars"></div></div>
+    <div class="card sparkc"><div class="hd"><h3>BTC · live mark</h3><span class="px" id="btcPx">–</span></div>
+      <svg class="spark" id="spark" viewBox="0 0 300 58" preserveAspectRatio="none"></svg></div>
+  </section>
+  <section class="cols">
+    <div class="card col"><div class="colh"><h3>Core wallets</h3><span class="ct" id="coreCt">–</span></div><div class="scroll" id="rail"></div></div>
+    <div class="card col" style="position:relative"><div class="colh"><h3>Live tape</h3><span class="ct" id="tapeCt">–</span></div>
+      <div class="filters" id="filters"></div>
+      <button class="newpill" id="newpill">0 new · Jump to latest</button>
+      <div class="scroll" id="tape"></div></div>
+    <div class="card col"><div class="colh"><h3>Open calls · posted</h3><span class="ct" id="callCt">–</span></div><div class="scroll" id="calls"></div></div>
+  </section>
+  <footer class="foot"><span id="fstat">Starting…</span><span>Public Core wallets &amp; posted Desk calls only · Hyperliquid public data · not financial advice</span><span class="r"><a href="index.html">Desk</a> · <a href="t/core.html">Core</a></span></footer>
+</div>
+<div class="zoom" id="zoom"><div class="scrim" id="scrim"></div><div class="zpanel" id="zpanel" style="display:none"></div></div>
+<div class="toastw" id="toasts"></div>
+<script>
+(function(){"use strict";
+const LIVE=["https://raw.githubusercontent.com/wsa-desk/top-trader-live/data/","https://cdn.jsdelivr.net/gh/wsa-desk/top-trader-live@data/"];
+const POLL=60000, RM=matchMedia("(prefers-reduced-motion: reduce)").matches, DEMO=/[?&]demo=1/.test(location.search);
+const $=s=>document.querySelector(s), esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S={tape:null,desk:null,ins:null,seen:new Set(JSON.parse(localStorage.getItem("wf_seen")||"[]")),baseline:!!localStorage.getItem("wf_seen"),
+  armed:localStorage.getItem("wf_armed")==="1",fAct:"ALL",fCoin:"",fW:"",coin:"",spark:[],lastIds:{},polls:0,err:{}};
+const uk=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+const ukd=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+const tUK=t=>uk.format(new Date(t)), dUK=t=>ukd.format(new Date(t));
+function usd(v){const a=Math.abs(v),s=v<0?"−":"";return a>=1e9?s+"$"+(a/1e9).toFixed(2)+"B":a>=1e6?s+"$"+(a/1e6).toFixed(a>=1e7?1:2)+"M":a>=1e3?s+"$"+(a/1e3).toFixed(a>=1e5?0:1)+"K":s+"$"+a.toFixed(0)}
+function px(v){if(v==null||!isFinite(v))return"–";const a=Math.abs(v);return v.toLocaleString("en-US",{maximumFractionDigits:a>=1000?1:a>=10?3:a>=1?4:6})}
+function ago(t){const s=Math.max(0,(Date.now()-t)/1000|0);if(s<60)return s+"s";const m=s/60|0;if(m<60)return m+"m "+String(s%60).padStart(2,"0")+"s";const h=m/60|0;return h<48?h+"h "+String(m%60).padStart(2,"0")+"m":(h/24|0)+"d "+(h%24)+"h"}
+const cn=c=>String(c).replace(/^xyz:/,""), sc=s=>s==="LONG"?"L":"S";
+/* count-up tween (rAF) */
+function tween(el,to,fmt,dur){if(!el)return;const from=el._v==null?0:el._v;el._v=to;if(RM||from===to){el.textContent=fmt(to);return}
+  const t0=performance.now(),d=dur||900;cancelAnimationFrame(el._raf);
+  const step=n=>{const k=Math.min(1,(n-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)el._raf=requestAnimationFrame(step)};el._raf=requestAnimationFrame(step)}
+async function get(name){let last;for(const b of LIVE){try{const r=await fetch(b+name,{cache:"no-store"});if(r.ok)return await r.json();last=r.status}catch(e){last=e.name}}throw new Error(name+" "+last)}
+async function getTape(){const rs=await Promise.allSettled(LIVE.map(b=>fetch(b+"core-tape.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status))));
+  const ok=rs.filter(r=>r.status==="fulfilled").map(r=>r.value);if(!ok.length)throw new Error("tape unavailable");return ok.sort((a,b)=>b.publishedAt-a.publishedAt)[0]}
+/* ---------- health ---------- */
+function lane(age,T){if(age==null)return"unavail";return age<=T+60e3?"fresh":age<=2*T+60e3?"delayed":"stale"}
+const LBL={fresh:"Fresh",delayed:"Delayed",stale:"Stale",unavail:"Unavailable"};
+function renderHealth(){const n=Date.now(),t=S.tape,cv=t&&t.coverage;
+  const rows=[["TAPE",t?n-t.publishedAt:null,11*60e3],["CALLS",S.desk?n-S.desk.asOf:null,20*60e3],["COMPASS",S.ins&&S.ins.compass?n-S.ins.compass.asOf:null,20*60e3]];
+  let h=rows.map(([k,a,T])=>{const st=S.err[k]&&a==null?"unavail":lane(a,T);return`<span class="chip ${st}" title="${LBL[st]}"><i></i>${k} <b>${a==null?"—":ago(n-a)}</b>${st==="fresh"?"":" · "+LBL[st]}</span>`}).join("");
+  if(cv){const p=cv.ok<cv.of;h+=`<span class="chip ${p?"delayed":""}"><i></i>CORE <b>${cv.ok}/${cv.of}</b>${p?" · Partial":""}</span>`}
+  $("#health").innerHTML=h;const worst=rows.map(([k,a,T])=>lane(a,T));
+  $("#hb").className="hb"+(worst[0]==="stale"||worst[0]==="unavail"?" bad":worst.includes("delayed")||worst.includes("stale")?" stale":"")}
+/* ---------- compass ---------- */
+function compassData(){const c=S.ins&&S.ins.compass;if(!c)return null;const coins=c.coins||[];
+  if(S.coin){const x=coins.find(k=>k.coin===S.coin);if(!x)return null;return{L:x.ntlL,S:x.ntlS,nl:x.nl,ns:x.ns,d:x.d24&&x.d24.pts,at:c.asOf,w:c.wallets}}
+  let L=0,Sx=0;coins.forEach(k=>{L+=k.ntlL;Sx+=k.ntlS});return{L,S:Sx,at:c.asOf,w:c.wallets,n:coins.length}}
+function renderCompass(){const c=S.ins&&S.ins.compass,d=compassData();if(!d){$("#dialSub").textContent="Compass unavailable";return}
+  const sh=d.L+d.S?d.L/(d.L+d.S):.5;$("#needle").style.transform=`rotate(${-90+180*sh}deg)`;
+  $("#arcL").style.strokeDasharray=`${(sh*100).toFixed(1)} 100`;
+  tween($("#dL"),sh*100,v=>`${v.toFixed(0)}% L`);tween($("#dS"),100-sh*100,v=>`${v.toFixed(0)}% S`);
+  $("#dialSub").innerHTML=`${S.coin?cn(S.coin)+" · ":""}${usd(d.L+d.S)} graded book · ${d.w} wallets${d.d!=null?` · Δ24h <b class="num">${d.d>0?"+":""}${d.d} pts</b>`:""}`;
+  $("#cmpAge").innerHTML=`as of <b class="num">${tUK(c.asOf)}</b>`;
+  const sel=$("#dialSel");if(sel.options.length<2)(c.coins||[]).slice(0,30).forEach(k=>sel.add(new Option(cn(k.coin),k.coin)));sel.value=S.coin;
+  const top=(c.coins||[]).slice(0,6);
+  $("#cmpChips").innerHTML=top.map((k,i)=>{const t=k.ntlL+k.ntlS,l=t?k.ntlL/t:.5,lbl=l>=.6?["Long-heavy","var(--up)"]:l<=.4?["Short-heavy","var(--dn)"]:["Split","var(--ac)"];
+    return`<span class="bchip${S.coin===k.coin?" on":""}" data-coin="${esc(k.coin)}" style="animation-delay:${80+i*70}ms"><b>${esc(cn(k.coin))}</b><span class="ar">→</span><span class="ok" style="color:${lbl[1]}">${lbl[0]} ✓</span><span class="num" style="color:var(--mut)">${(l*100).toFixed(0)}%L</span></span>`}).join("");
+  $("#cmpBars").innerHTML=top.slice(0,4).map(k=>{const t=k.ntlL+k.ntlS,l=t?k.ntlL/t:.5;return`<div class="barb"><span>${esc(cn(k.coin))}</span> <span class="num" style="float:right">${usd(t)}</span><div class="tr"><i style="transform:scaleX(0)" data-l="${l}"></i></div></div>`}).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#cmpBars i").forEach(i=>i.style.transform=`scaleX(${i.dataset.l})`)))}
+$("#dialSel").onchange=e=>{S.coin=e.target.value;renderCompass()};
+$("#cmpChips").onclick=e=>{const b=e.target.closest(".bchip");if(!b)return;S.coin=S.coin===b.dataset.coin?"":b.dataset.coin;renderCompass()};
+(function ticks(){let g="";for(let i=0;i<=10;i++){const a=Math.PI*(1-i/10),r1=50,r2=i%5?46:43;g+=`<line x1="${70+r1*Math.cos(a)}" y1="${70-r1*Math.sin(a)}" x2="${70+r2*Math.cos(a)}" y2="${70-r2*Math.sin(a)}" stroke="rgba(255,255,255,.25)" stroke-width="1"/>`}$("#ticks").innerHTML=g})();
+/* ---------- BTC sparkline: pans right, eased y-axis ---------- */
+const SP={pts:[],lo:null,hi:null,tlo:0,thi:1,off:0,raf:0};
+function sparkAdd(t,v){if(!isFinite(v))return;const P=SP.pts;if(P.length&&t<=P[P.length-1][0])return;P.push([t,v]);if(P.length>200)P.shift();SP.off=1;SP.last=performance.now();sparkTarget()}
+function sparkTarget(){const vs=SP.pts.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);const pad=(hi-lo)*.12||hi*.001;SP.tlo=lo-pad;SP.thi=hi+pad;if(SP.lo==null){SP.lo=SP.tlo;SP.hi=SP.thi}if(!SP.raf)SP.raf=requestAnimationFrame(sparkFrame)}
+function sparkFrame(){SP.raf=0;const k=RM?1:.06;SP.lo+=(SP.tlo-SP.lo)*k;SP.hi+=(SP.thi-SP.hi)*k;
+  const el=RM?1:Math.min(1,(performance.now()-(SP.last||0))/1200);SP.off=1-(1-Math.pow(1-el,3));
+  const P=SP.pts,n=P.length;if(n<2)return;const W=300,H=58,dx=W/(n-2||1),y=v=>H-(v-SP.lo)/(SP.hi-SP.lo)*H;
+  let d="";P.forEach((p,i)=>{const x=(i-1+SP.off)*dx;d+=(i?"L":"M")+x.toFixed(1)+" "+y(p[1]).toFixed(1)});
+  const lx=(n-2+SP.off)*dx,ly=y(P[n-1][1]),up=P[n-1][1]>=P[0][1],col=up?"#00FF9C":"#FF6A00";
+  $("#spark").innerHTML=`<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><clipPath id="sc"><rect x="0" y="-6" width="${W}" height="${H+12}"/></clipPath></defs><g clip-path="url(#sc)"><path d="${d} L${lx} ${H} L${-dx} ${H}Z" fill="url(#sg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g><circle cx="${Math.min(lx,W)}" cy="${ly}" r="3" fill="${col}"><animate attributeName="r" values="3;6;3" dur="1.6s" repeatCount="indefinite"/></circle>`;
+  if(Math.abs(SP.tlo-SP.lo)>1e-9*SP.hi||SP.off<1)SP.raf=requestAnimationFrame(sparkFrame)}
+/* ---------- wallets rail ---------- */
+function renderRail(){const t=S.tape;if(!t){$("#rail").innerHTML='<div class="empty">Tape feed unavailable</div>';return}
+  $("#coreCt").textContent=`${t.coverage.ok}/${t.coverage.of} covered`;const rail=$("#rail"),first=!rail.children.length||rail.querySelector(".empty");
+  if(first)rail.innerHTML=t.wallets.map((w,i)=>`<div class="w" data-w="${esc(w.name)}" style="animation-delay:${i*80}ms"></div>`).join("");
+  t.wallets.forEach(w=>{const el=rail.querySelector(`.w[data-w="${CSS.escape(w.name)}"]`);if(!el)return;const L=w.last,moved=L&&S.lastIds[w.name]&&S.lastIds[w.name]!==L.id,recent=L&&Date.now()-L.t1<15*60e3;
+    if(!el.firstChild)el.innerHTML=`<div class="nm">${esc(w.name)}${w.tier?`<span class="tier">${esc(w.tier)}</span>`:""}${w.caller?`<span class="caller" title="Live caller">LIVE CALLER</span>`:""}<button type="button" class="w-open" title="Open ${esc(w.name)} detail" aria-label="Open ${esc(w.name)} detail">↗</button><span class="st"></span></div><div class="gross num"><span class="g">$0</span><small class="np"></small></div><div class="pp"></div><div class="last"></div>`;
+    if(!el._riseHook){el._riseHook=1;el.addEventListener("animationend",ev=>{if(ev.target===el&&ev.animationName==="rise")el.classList.add("ready")});
+      if(RM)el.classList.add("ready");}
+    el.querySelector(".st").className="st"+(w.status==="ok"?"":w.status==="capped"?" c":" e");el.querySelector(".st").title="Coverage: "+w.status;
+    tween(el.querySelector(".g"),w.gross,usd,1100);el.querySelector(".np").textContent=`${w.nPos} pos`;
+    el.querySelector(".pp").innerHTML=w.top.slice(0,3).map(p=>`<span class="pill ${sc(p.side)}">${p.side==="LONG"?"▲":"▼"} ${esc(cn(p.coin))} ${usd(p.usd)}</span>`).join("");
+    el.querySelector(".last").innerHTML=L?`<span class="act ${L.act}" style="padding:1px 4px">${L.act}</span><span class="sd ${sc(L.side)}">${esc(cn(L.coin))}</span><span class="num">${usd(L.usd)}</span><span class="ago" data-ago="${L.t1}">${ago(L.t1)}</span>`:`<span>No fills in ${t.windowH}h window · quiet</span>`;
+    el.classList.toggle("hot",!!recent);el.classList.toggle("sel",S.fW===w.name);
+    if(moved){el.classList.remove("glow");void el.offsetWidth;el.classList.add("glow")}if(L)S.lastIds[w.name]=L.id});
+  if(first)setTimeout(()=>rail.querySelectorAll(".w").forEach(el=>el.classList.add("ready")),80*t.wallets.length+700);}
+function selectWallet(name){S.fW=S.fW===name?"":name;renderFilters();renderTape(true);renderRail();
+  const tape=$("#tape");if(tape)tape.scrollTo({top:0,behavior:RM?"auto":"smooth"})}
+$("#rail").onclick=e=>{const el=e.target.closest(".w");if(!el||!S.tape)return;const w=S.tape.wallets.find(x=>x.name===el.dataset.w);if(!w)return;
+  if(e.target.closest(".w-open")){zoomWallet(w,el);return}selectWallet(w.name)};
+
+/* ---------- tape ---------- */
+const ICON={OPEN:"▲",ADD:"＋",TRIM:"−",CLOSE:"✕",FLIP:"⇄"};
+function evLabel(e){return e.act==="FLIP"?`FLIP ${e.from} → ${e.side}`:`${e.act} ${e.side}`}
+function evRow(e,cls,delay){const s=sc(e.side),mk=S.tape&&S.tape.marks[e.coin],dr=mk&&e.vwap?(mk-e.vwap)/e.vwap*1e4:null;
+  return`<div class="ev ${cls||""}" id="ev-${esc(e.id)}" data-id="${esc(e.id)}" style="${delay!=null?`animation-delay:${delay}ms`:""}"><div class="tm">${tUK(e.t1).slice(0,5)}<small data-ago="${e.t1}">${ago(e.t1)}</small></div>
+  <div class="act ${e.act}">${ICON[e.act]} ${e.act}</div>
+  <div class="what"><div class="l1">${esc(e.w)} · <span class="sd ${s}">${esc(cn(e.coin))} ${e.act==="FLIP"?esc(e.from)+" → "+e.side:e.side}</span>${e.demo?'<span class="demo">DEMO</span>':""}${e.mixed?' <span style="color:var(--mut);font-size:10px">net</span>':""}</div>
+  <div class="l2">${e.n} fill${e.n>1?"s":""} · VWAP ${px(e.vwap)}${dr!=null?` · <span style="color:${Math.abs(dr)>50?"var(--ac)":"var(--mut)"}">${dr>0?"+":""}${dr.toFixed(0)} bps since</span>`:""}</div></div>
+  <div class="amt"><span class="sd ${e.expo>=0?s:""}">${e.expo>=0?"+":"−"}${usd(Math.abs(e.expo)).replace("−","")}</span><small>${usd(e.usd)} traded</small></div></div>`}
+function filtered(){return(S.tape?S.tape.events:[]).concat(S.demoEv||[]).filter(e=>(S.fAct==="ALL"||e.act===S.fAct)&&(!S.fCoin||e.coin===S.fCoin)&&(!S.fW||e.w===S.fW)).sort((a,b)=>b.t1-a.t1)}
+function renderFilters(){const coins=[...new Set((S.tape?S.tape.events:[]).map(e=>e.coin))].slice(0,8);
+  $("#filters").innerHTML=["ALL","OPEN","ADD","TRIM","CLOSE","FLIP"].map(a=>`<button class="fb${S.fAct===a?" on":""}" data-a="${a}">${a==="ALL"?"All actions":ICON[a]+" "+a}</button>`).join("")+
+   `<span style="width:10px"></span>`+coins.map(c=>`<button class="fb${S.fCoin===c?" on":""}" data-c="${esc(c)}">${esc(cn(c))}</button>`).join("")+(S.fW?`<button class="fb on" data-wclear="1">${esc(S.fW)} ✕</button>`:"")}
+$("#filters").onclick=e=>{const b=e.target.closest(".fb");if(!b)return;if(b.dataset.a)S.fAct=b.dataset.a;if(b.dataset.c!=null)S.fCoin=S.fCoin===b.dataset.c?"":b.dataset.c;if(b.dataset.wclear)S.fW="";renderFilters();renderTape(true);renderRail()};
+let pendingNew=0;
+function renderTape(full){const el=$("#tape"),list=filtered();$("#tapeCt").textContent=`${list.length} events · ${S.tape?S.tape.windowH:48}h`;
+  if(!list.length){el.innerHTML=`<div class="empty">${S.tape?"No matching events in the window. Quiet tape, feed healthy.":"Waiting for tape…"}</div>`;return}
+  const have=new Set([...el.querySelectorAll(".ev")].map(r=>r.dataset.id));
+  if(full||!have.size){el.innerHTML=list.slice(0,120).map((e,i)=>evRow(e,"in",Math.min(i,12)*60)).join("");return}
+  const fresh=list.filter(e=>!have.has(e.id));if(!fresh.length){list.forEach(e=>{const r=el.querySelector(`.ev[data-id="${CSS.escape(e.id)}"] .l2`);});return}
+  const sTop=el.scrollTop,h0=el.scrollHeight;
+  el.insertAdjacentHTML("afterbegin",fresh.map(e=>evRow(e,"in fresh")).join(""));
+  if(sTop>40){el.scrollTop=sTop+(el.scrollHeight-h0);pendingNew+=fresh.length;$("#newpill").textContent=`${pendingNew} new · Jump to latest`;$("#newpill").classList.add("show")}
+  while(el.children.length>140)el.lastChild.remove()}
+$("#tape").onscroll=e=>{if(e.target.scrollTop<20){pendingNew=0;$("#newpill").classList.remove("show")}};
+$("#newpill").onclick=()=>{$("#tape").scrollTo({top:0,behavior:RM?"auto":"smooth"})};
+$("#tape").onclick=e=>{const r=e.target.closest(".ev");if(!r)return;const ev=filtered().find(x=>x.id===r.dataset.id);if(ev)zoomEvent(ev,r)};
+/* ---------- calls ---------- */
+function renderCalls(){const d=S.desk,el=$("#calls");if(!d){el.innerHTML='<div class="empty">Calls feed unavailable</div>';return}
+  const open=(d.calls||[]).filter(c=>c.status==="open").sort((a,b)=>a.postedAt-b.postedAt);$("#callCt").textContent=`${open.length} open · as of ${tUK(d.asOf).slice(0,5)}`;
+  if(!open.length){el.innerHTML='<div class="empty">No open posted calls.</div>';return}
+  const t=S.tape;const first=!el.querySelector(".call");
+  el.innerHTML=open.map((c,i)=>{const dir=c.side==="LONG"?1:-1,risk=Math.abs(c.entry-c.stop0),tm=t&&t.marks[c.coin],mark=tm!=null?tm:c.mark,mAt=tm!=null?t.marksAt:d.asOf;
+    const R=risk&&mark!=null?dir*(mark-c.entry)/risk:null,stopR=risk?dir*(c.stopNow-c.entry)/risk:-1,dist=R!=null?R-stopR:null;
+    const st=dist==null?"":dist<=0?"beyond":dist<.35?"near":"";
+    const lo=Math.min(-1.2,stopR-.2,(R||0)-.3),hi=Math.max(3,(R||0)+.4),X=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+    const s=sc(c.side),link=c.msg&&d.channel?d.channel:"";
+    return`<div class="call ${st==="near"?"near":""}" data-id="${esc(c.id)}" style="animation-delay:${first?i*90:0}ms;${first?"":"opacity:1;animation:none"}">${st?`<span class="flag ${st}">${st==="near"?"NEAR STOP":"SAMPLE BEYOND STOP"}</span>`:""}
+     <div class="r1"><span class="cn sd ${s}">${c.side==="LONG"?"▲":"▼"} ${esc(cn(c.coin))}</span><span class="pill ${s}">${c.side}</span><span class="age" data-ago="${c.postedAt}">${ago(c.postedAt)}</span></div>
+     <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><span class="rv" data-r="${R==null?"":R}" style="color:${R==null?"var(--mut)":R>=0?"var(--up)":"var(--dn)"}">${R==null?"–":"0.00R"}</span><span style="color:var(--mut);font-size:10px">gross mark R · ledger ${c.Rlive!=null?c.Rlive.toFixed(2)+"R":"–"} @ ${tUK(d.asOf).slice(0,5)}</span></div>
+     <svg viewBox="0 0 100 40" preserveAspectRatio="none"><line x1="0" y1="22" x2="100" y2="22" stroke="rgba(255,255,255,.1)" stroke-width="4" stroke-linecap="round"/>
+      <line class="draw" style="--len:100" x1="${X(0)}" y1="22" x2="${R==null?X(0):X(R)}" y2="22" stroke="${R>=0?"#00FF9C":"#FF6A00"}" stroke-width="4" pathLength="100" stroke-dasharray="100"/>
+      <g class="tip" style="transform-origin:${X(stopR)}px 30px;animation-delay:.5s"><path d="M${X(stopR)} 30 l-2.2 7 h4.4z" fill="#FF3B4E"/></g>
+      <g class="tip" style="transform-origin:${X(0)}px 14px;animation-delay:.35s"><path d="M${X(0)} 14 l-2.2 -7 h4.4z" fill="#FFD60A"/></g>
+      ${R!=null?`<circle class="popn" style="animation-delay:1.2s" cx="${X(R)}" cy="22" r="2.6" fill="#E6E8EB"/>`:""}</svg>
+     <div class="grid"><div>Entry<b>${px(c.entry)}</b></div><div>Stop<b style="color:var(--red)">${px(c.stopNow)}</b></div><div>Mark<b>${px(mark)}</b><span class="num">${mAt?tUK(mAt).slice(0,5):""}</span></div><div>To stop<b>${dist==null?"–":dist.toFixed(2)+"R"}</b></div></div>
+     <div style="margin-top:6px;display:flex;gap:8px;color:var(--mut);font-size:10px"><span>via ${esc(c.who||"whale")}</span>${link?`<a class="post" href="${esc(link)}" rel="noopener" target="_blank">Telegram ↗</a>`:""}</div></div>`}).join("");
+  el.querySelectorAll(".rv[data-r]").forEach(r=>{if(r.dataset.r!=="")tween(r,+r.dataset.r,v=>(v>=0?"+":"")+v.toFixed(2)+"R",1200)})}
+/* ---------- zoom (FLIP) ---------- */
+let zoomFrom=null;
+function openZoom(html,src){const z=$("#zoom"),p=$("#zpanel");p.innerHTML=`<button class="btn ghost x" id="zx">✕ Back</button>`+html;p.style.display="block";z.classList.add("open");
+  zoomFrom=src;if(src){const a=src.getBoundingClientRect(),b=p.getBoundingClientRect();
+    if(!RM&&p.animate)p.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:.2,borderRadius:"10px"},{transform:"none",opacity:1,borderRadius:"16px"}],{duration:520,easing:"cubic-bezier(.22,1,.36,1)"})}
+  $("#zx").onclick=closeZoom}
+function closeZoom(){const z=$("#zoom"),p=$("#zpanel");if(p.style.display==="none")return;const src=zoomFrom&&document.contains(zoomFrom)?zoomFrom:null;
+  const done=()=>{p.style.display="none";p.innerHTML="";zoomFrom=null};z.classList.remove("open");
+  if(!RM&&src&&p.animate){const a=src.getBoundingClientRect(),b=p.getBoundingClientRect();
+    p.animate([{transform:"none",opacity:1},{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:0}],{duration:420,easing:"cubic-bezier(.4,0,.2,1)"}).onfinish=done}
+  else done()}
+$("#scrim").onclick=closeZoom;addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});
+function chartSVG(coin,opts){const cs=(S.tape&&S.tape.candles15m&&S.tape.candles15m[coin])||[];const mk=S.tape&&S.tape.marks[coin];
+  const pts=cs.slice();if(mk&&pts.length)pts.push([S.tape.marksAt,mk]);if(pts.length<3)return`<div class="empty">No price history for ${esc(cn(coin))} in this feed.</div>`;
+  const W=1000,H=230,padL=8,padR=86,t0=pts[0][0],t1=pts[pts.length-1][0];const lv=(opts.levels||[]).map(l=>l.v);const vs=pts.map(p=>p[1]).concat(lv);
+  let lo=Math.min(...vs),hi=Math.max(...vs);const pd=(hi-lo)*.1||hi*.01;lo-=pd;hi+=pd;
+  const X=t=>padL+(t-t0)/(t1-t0||1)*(W-padL-padR),Y=v=>10+(hi-v)/(hi-lo)*(H-30);
+  const d=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+  let g=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+  for(let i=0;i<5;i++){const y=10+i*(H-30)/4;g+=`<line x1="0" x2="${W-padR}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.05)"/>`}
+  (opts.levels||[]).forEach((l,i)=>{const y=Y(l.v);g+=`<line class="draw" style="--len:${W};animation-delay:${.1+i*.15}s" pathLength="${W}" x1="0" x2="${W-padR}" y1="${y}" y2="${y}" stroke="${l.c}" stroke-width="1.2" stroke-dasharray="${W}" ${l.dash?'opacity=".85"':""}/>
+    <text x="10" y="${y-5}" fill="${l.c}" font-size="12" font-family="Inter" class="popn" style="animation-delay:${.5+i*.15}s">${esc(l.label)}</text>
+    <g class="popn" style="animation-delay:${.6+i*.15}s"><rect x="${W-padR+4}" y="${y-9}" width="${padR-6}" height="18" rx="4" fill="${l.c}"/><text x="${W-padR+8}" y="${y+4}" font-size="12" font-family="Inter" fill="#07090C" font-weight="600">${px(l.v)}</text></g>`});
+  g+=`<path class="draw" style="--len:1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="${d}" fill="none" stroke="#00FF9C" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`;
+  (opts.marks||[]).filter(m=>m.t>=t0).forEach((m,i)=>{const x=X(Math.min(m.t,t1)),y=Y(m.v),up=m.buy;
+    g+=`<g class="popn" style="animation-delay:${1.2+i*.08}s"><circle cx="${x}" cy="${y}" r="5" fill="${up?"#00FF9C":"#FF6A00"}" stroke="#07090C" stroke-width="2"/></g>`;
+    if(m.label)g+=`<g class="tip" style="transform-origin:${x}px ${up?y+8:y-8}px;animation-delay:${1.3+i*.08}s"><path d="M${x} ${up?y+8:y-8} l-6 ${up?12:-12} h12z" fill="${up?"#00FF9C":"#FF6A00"}"/><text x="${x}" y="${up?y+34:y-26}" text-anchor="middle" font-size="12" font-weight="700" font-family="Inter" fill="${up?"#00FF9C":"#FF6A00"}">${esc(m.label)}</text></g>`});
+  g+=`<text x="${padL}" y="${H-4}" fill="#5A626C" font-size="11" font-family="Inter">${dUK(t0)}</text><text x="${W-padR}" y="${H-4}" fill="#5A626C" font-size="11" font-family="Inter" text-anchor="end">${dUK(t1)} · 15m</text></svg>`;return g}
+function fillTable(e){return`<table class="ftab"><thead><tr><th>Time (UK)</th><th>Side</th><th>Size</th><th>Price</th><th>USD</th><th>HL dir</th></tr></thead><tbody>`+
+  e.fills.slice().reverse().map((f,i)=>`<tr class="fr" style="animation-delay:${Math.min(i,20)*40+300}ms"><td>${tUK(f.t)}</td><td class="sd ${f.side==="BUY"?"L":"S"}">${f.side}</td><td>${f.sz.toLocaleString("en-US",{maximumFractionDigits:5})}</td><td>${px(f.px)}</td><td>${usd(f.usd)}</td><td style="color:var(--mut)">${esc(f.dir||"")}</td></tr>`).join("")+`</tbody></table>`+(e.more?`<div style="color:var(--mut);font-size:11px;margin-top:6px">+ ${e.more} earlier fills in this group not listed.</div>`:"")}
+function zoomEvent(e,src){const mk=S.tape.marks[e.coin],dr=mk&&e.vwap?(mk-e.vwap)/e.vwap*1e4:null,s=sc(e.side);
+  const sum=[["Wallet",esc(e.w)],["Action",evLabel(e)],["Exposure Δ",(e.expo>=0?"+":"−")+usd(Math.abs(e.expo)).replace("−","")],["VWAP",px(e.vwap)],["Position",`${px(e.pre)} → ${px(e.post)}`],["Drift since",dr==null?"–":(dr>0?"+":"")+dr.toFixed(0)+" bps"]];
+  const marks=e.fills.map((f,i)=>({t:f.t,v:f.px,buy:f.side==="BUY",label:i===e.fills.length-1?(e.act):""}));
+  openZoom(`<div class="zh"><span class="act ${e.act}" style="padding:4px 8px">${ICON[e.act]} ${e.act}</span><span class="t">${esc(e.w)} · <span class="sd ${s}">${esc(cn(e.coin))} ${e.act==="FLIP"?esc(e.from)+" → "+e.side:e.side}</span></span>
+   <div class="zbadges"><span class="bchip" style="animation-delay:.2s">${e.n} fills</span><span class="bchip" style="animation-delay:.3s">${tUK(e.t0)} → ${tUK(e.t1)}</span><span class="bchip" style="animation-delay:.4s"><span data-ago="${e.t1}">${ago(e.t1)}</span> ago</span></div></div>
+   <div class="zsum">${sum.map((x,i)=>`<div style="animation-delay:${80+i*60}ms">${x[0]}<b>${x[1]}</b></div>`).join("")}</div>
+   <div class="zchart">${chartSVG(e.coin,{levels:[{v:e.vwap,c:"#FFD60A",label:"Whale VWAP"}].concat(mk?[{v:mk,c:"#8A929C",label:"Mark now",dash:1}]:[]),marks})}</div>${fillTable(e)}`,src)}
+function zoomWallet(w,src){const evs=(S.tape.events||[]).filter(e=>e.w===w.name).slice(0,25);
+  const sum=[["Gross exposure",usd(w.gross)],["Open positions",w.nPos],["Fills 24h",w.fills24h],["Coverage",w.status==="ok"?"Complete":w.status],["Covered through",w.coveredThrough?tUK(w.coveredThrough):"–"],["Last move",w.last?ago(w.last.t1)+" ago":"none in window"]];
+  const top=w.top[0];
+  openZoom(`<div class="zh"><span class="t">${esc(w.name)}</span>${w.tier?`<span class="tier" style="font:600 10px Inter;color:var(--ac);border:1px solid rgba(255,214,10,.35);border-radius:5px;padding:2px 5px">${esc(w.tier)}</span>`:""}${w.caller?`<span class="caller">LIVE CALLER</span>`:""}
+   <div class="zbadges">${w.top.map((p,i)=>`<span class="bchip" style="animation-delay:${200+i*80}ms"><b>${esc(cn(p.coin))}</b><span class="ar">→</span><span class="sd ${sc(p.side)}">${p.side} ✓</span><span class="num">${usd(p.usd)}</span></span>`).join("")}</div></div>
+   <div class="zsum">${sum.map((x,i)=>`<div style="animation-delay:${80+i*60}ms">${x[0]}<b>${x[1]}</b></div>`).join("")}</div>
+   ${top?`<div class="zchart"><div style="color:var(--mut);font-size:11px;margin-bottom:4px">${esc(cn(top.coin))} · largest position · entry vs price</div>${chartSVG(top.coin,{levels:[{v:top.entry,c:"#FFD60A",label:`${top.side} entry${top.lev?" · "+top.lev+"x":""}`}],marks:evs.filter(e=>e.coin===top.coin).map(e=>({t:e.t1,v:e.vwap,buy:e.post>e.pre,label:e.act}))})}</div>`:""}
+   <div style="display:flex;gap:8px;margin:12px 0"><button class="btn" id="zfilter">Filter tape to ${esc(w.name)}</button><a class="btn ghost" style="text-decoration:none" href="t/core.html" >Core profile ↗</a></div>
+   <div class="zlist">${evs.length?evs.map((e,i)=>evRow(e,"in",200+i*70)).join(""):'<div class="empty">No fills in the window.</div>'}</div>`,src);
+  $("#zfilter").onclick=()=>{S.fW=w.name;closeZoom();renderFilters();renderTape(true);renderRail()};
+  $("#zpanel .zlist").onclick=ev=>{const r=ev.target.closest(".ev");if(!r)return;const x=evs.find(k=>k.id===r.dataset.id);if(x){$("#zpanel").style.display="none";zoomEvent(x,src)}}}
+/* ---------- pings ---------- */
+let AC=null;function chirp(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const f=kind==="FLIP"?[660,990,660]:kind==="CLOSE"?[880,560]:[620,940];
+  f.forEach((hz,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=hz;g.gain.setValueAtTime(0,AC.currentTime+i*.11);g.gain.linearRampToValueAtTime(.18,AC.currentTime+i*.11+.015);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+i*.11+.16);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.11);o.stop(AC.currentTime+i*.11+.18)})}catch(e){}}
+function toast(h,b){const t=document.createElement("div");t.className="toast";t.innerHTML=`<div class="h">${h}</div><div>${b}</div>`;$("#toasts").prepend(t);setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),450)},7000)}
+function setArm(){const b=$("#arm");b.classList.toggle("armed",S.armed);b.textContent=S.armed?"🔊 Armed":"🔈 Arm pings"}
+$("#arm").onclick=()=>{S.armed=!S.armed;localStorage.setItem("wf_armed",S.armed?"1":"0");setArm();if(S.armed){chirp("OPEN");toast("ARMED","Sound + toast on Open, Close and Flip. Max one ping per 30s.")}};
+$("#test").onclick=()=>{chirp("FLIP");toast("TEST PING","This is what a Core wallet open, close or flip sounds like.")};
+function handleNew(evs){const fresh=evs.filter(e=>!S.seen.has(e.id));evs.forEach(e=>S.seen.add(e.id));
+  localStorage.setItem("wf_seen",JSON.stringify([...S.seen].slice(-600)));if(!S.baseline){S.baseline=true;return}
+  if(window.WSAPings)return; /* shared toast/bell/sound owns the ping UI */
+  const big=fresh.filter(e=>["OPEN","CLOSE","FLIP"].includes(e.act)&&Date.now()-e.t1<30*60e3);if(!big.length)return;
+  const last=+localStorage.getItem("wf_lastChirp")||0;if(Date.now()-last<30e3)return;
+  const e=big[0],more=big.length>1?` (+${big.length-1} more)`:"";
+  if(S.armed){localStorage.setItem("wf_lastChirp",Date.now());chirp(e.act)}
+  toast(`${ICON[e.act]} ${evLabel(e)}`,`<b>${esc(e.w)}</b> · ${esc(cn(e.coin))} · ${usd(e.usd)} · ${e.n} fills${more}`)}
+/* ---------- loop ---------- */
+async function poll(){const [t,d,i]=await Promise.allSettled([getTape(),get("desk.json"),get("insights.json")]);
+  S.err.TAPE=t.status!=="fulfilled";S.err.CALLS=d.status!=="fulfilled";S.err.COMPASS=i.status!=="fulfilled";
+  if(t.status==="fulfilled"){const prev=S.tape;S.tape=t.value;if(!prev){(S.tape.candles15m.BTC||[]).slice(-60).forEach(p=>sparkAdd(p[0],p[1]))}
+    if(S.tape.marks.BTC)sparkAdd(S.tape.marksAt,S.tape.marks.BTC);tween($("#btcPx"),S.tape.marks.BTC||0,v=>px(+v.toFixed(1)),900);handleNew(S.tape.events)}
+  if(d.status==="fulfilled")S.desk=d.value;if(i.status==="fulfilled")S.ins=i.value;
+  renderHealth();renderCompass();renderRail();if(!S.polls)renderFilters();renderTape(!S.polls);renderCalls();S.polls++;
+  const hb=$("#hb");hb.classList.remove("kick");void hb.offsetWidth;hb.classList.add("kick");
+  const pb=$("#pbar");pb.classList.remove("run");void pb.offsetWidth;pb.style.animationDuration=POLL+"ms";pb.classList.add("run");
+  $("#fstat").textContent=`Last check ${tUK(Date.now())} UK · tape published ${S.tape?tUK(S.tape.publishedAt):"—"} · next check in 60s`}
+let timer;function schedule(){clearTimeout(timer);timer=setTimeout(async()=>{await poll().catch(()=>{});schedule()},POLL)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){poll().catch(()=>{});schedule()}});
+setInterval(()=>{$("#clock").innerHTML=tUK(Date.now())+"<small>UK</small>";document.querySelectorAll("[data-ago]").forEach(e=>e.textContent=ago(+e.dataset.ago));renderHealth()},1000);
+if(DEMO){const W=["DEMO-A","DEMO-B"],C=["BTC","ETH","SOL","HYPE"],A=["OPEN","ADD","TRIM","CLOSE","FLIP"];S.demoEv=[];
+  setInterval(()=>{const t=Date.now(),a=A[Math.random()*5|0],c=C[Math.random()*4|0],p=(S.tape&&S.tape.marks[c])||100,n=1+(Math.random()*6|0);
+    const fills=Array.from({length:n},(_,k)=>({t:t-(n-k)*4000,px:p*(1+(Math.random()-.5)/500),sz:+(Math.random()*3).toFixed(3),usd:Math.round(Math.random()*90000),side:Math.random()>.5?"BUY":"SELL",dir:"demo"}));
+    const e={id:"demo-"+t,w:W[t%2],coin:c,act:a,side:Math.random()>.5?"LONG":"SHORT",from:"LONG",t0:t-n*4000,t1:t,n,usd:fills.reduce((s,f)=>s+f.usd,0),expo:Math.round((Math.random()-.4)*400000),vwap:p,pre:1,post:2,fills,more:0,demo:1};
+    if(e.act==="FLIP")e.from=e.side==="LONG"?"SHORT":"LONG";S.demoEv.unshift(e);renderTape(false);handleNew([e]);
+    const card=document.querySelector(".w");if(card){card.classList.remove("glow");void card.offsetWidth;card.classList.add("glow")}},7000)}
+/* ---------- floor ambience ---------- */
+const MUSIC={on:false,vol:Math.min(1,Math.max(0,parseFloat(localStorage.getItem("wf_music_vol")||"0.35")||0.35)),ctx:null,buf:null,src:null,gain:null,want:localStorage.getItem("wf_music")==="1",loading:null};
+function musicUI(){const b=$("#musicBtn");if(!b)return;b.classList.toggle("on",MUSIC.on);b.setAttribute("aria-pressed",MUSIC.on?"true":"false");const l=b.querySelector(".music-lbl");if(l)l.textContent=MUSIC.on?"On":"Lo-fi"}
+function trimLoop(buf){const ch=buf.getChannelData(0),sr=buf.sampleRate,thr=8e-4;let a=0,b=ch.length-1;while(a<b&&Math.abs(ch[a])<thr)a++;while(b>a&&Math.abs(ch[b])<thr)b--;a=Math.max(0,a-16);b=Math.min(ch.length-1,b+16);const n=b-a+1;if(n<sr*8||n>=ch.length)return buf;const out=MUSIC.ctx.createBuffer(buf.numberOfChannels,n,sr);for(let c=0;c<buf.numberOfChannels;c++)out.getChannelData(c).set(buf.getChannelData(c).subarray(a,b+1));return out}
+function musicLoad(){if(MUSIC.buf)return Promise.resolve(MUSIC.buf);if(MUSIC.loading)return MUSIC.loading;MUSIC.ctx=MUSIC.ctx||new (window.AudioContext||window.webkitAudioContext)();
+  MUSIC.loading=(async()=>{let last;for(const u of ["watchfloor-lofi.ogg","watchfloor-lofi.mp3"]){try{const r=await fetch(u);if(!r.ok){last=r.status;continue}MUSIC.buf=trimLoop(await MUSIC.ctx.decodeAudioData(await r.arrayBuffer()));return MUSIC.buf}catch(e){last=e}}throw last||new Error("music missing")})();
+  return MUSIC.loading}
+function musicKill(){try{if(MUSIC.src)MUSIC.src.stop()}catch(e){}MUSIC.src=null}
+async function musicStart(){await musicLoad();if(MUSIC.ctx.state==="suspended")await MUSIC.ctx.resume();musicKill();
+  const src=MUSIC.ctx.createBufferSource();src.buffer=MUSIC.buf;src.loop=true;src.loopStart=0;src.loopEnd=MUSIC.buf.duration;
+  const g=MUSIC.ctx.createGain();g.gain.value=MUSIC.vol;src.connect(g).connect(MUSIC.ctx.destination);src.start();
+  MUSIC.src=src;MUSIC.gain=g;MUSIC.on=true;localStorage.setItem("wf_music","1");musicUI()}
+function musicStop(){musicKill();MUSIC.on=false;localStorage.setItem("wf_music","0");musicUI()}
+function musicToggle(){if(MUSIC.on)musicStop();else musicStart().catch(()=>{toast("MUSIC","Could not load floor ambience.")})}
+$("#musicBtn").onclick=()=>musicToggle();
+$("#musicVol").value=String(Math.round(MUSIC.vol*100));
+$("#musicVol").addEventListener("input",e=>{MUSIC.vol=Math.max(0,Math.min(1,(+e.target.value||0)/100));localStorage.setItem("wf_music_vol",String(MUSIC.vol));if(MUSIC.gain&&MUSIC.ctx)MUSIC.gain.gain.setTargetAtTime(MUSIC.vol,MUSIC.ctx.currentTime,.04)});
+if(MUSIC.want){const resume=e=>{if(e.target.closest("#musicBtn,#musicVol"))return;musicStart().catch(()=>{})};document.addEventListener("pointerdown",resume,{once:true,capture:true})}
+musicUI();
+setArm();poll().catch(()=>{}).finally(schedule);
+})();
+</script>
+<script src="wsa-clean.js?v=k4" defer></script>
+</body>
+</html>

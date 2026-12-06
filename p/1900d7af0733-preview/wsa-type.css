@@ -1,0 +1,25 @@
+/* WSA visual layer · TYPE (5 Dec 2026). Visual only: one legible font site-wide, numbers aligned, sane line-height.
+   Loaded LAST on every page (watchfloor included). Self-hosted Inter (SIL OFL) with system-ui fallback; no monospace anywhere. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter-var-latin.woff2") format("woff2")}
+:root{
+  --wsa-font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sans:var(--wsa-font);--mono:var(--wsa-font);--ds-font:var(--wsa-font);--ds-mono:var(--wsa-font);
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body,button,input,select,textarea,table,th,td,code,kbd,samp,pre,.mono,.num{font-family:var(--wsa-font)}
+body{font-feature-settings:"cv11" 1,"calt" 1;font-variant-numeric:tabular-nums;font-optical-sizing:auto}
+/* numbers line up in columns and tiles; running prose keeps proportional figures */
+p,h1,h2,h3,h4,h5,h6,blockquote{font-variant-numeric:normal}
+table,td,th,.num,.mono,[class*="kpi"],[class*="stat"]{font-variant-numeric:tabular-nums}
+/* generic readable rhythm (zero specificity: any rule that sets its own line-height still wins) */
+:where(p,li,dd,blockquote){line-height:1.55}
+:where(td,th,button,label,small,span,div,a){line-height:1.45}
+:where(h1,h2,h3){line-height:1.2;letter-spacing:-.01em}
+:where(.num,.mono,table){line-height:1.4}
+/* wide-set uppercase micro-labels are hard to read: keep them, tighten the tracking */
+:where([class*="kicker"],[class*="label"],[class*="eyebrow"]){letter-spacing:.04em}
+/* bold monospace look carried over: avoid faux-heavy weights on Inter */
+:where(b,strong){font-weight:650}
+code,kbd,samp,pre{font-size:.95em}
+/* keyboard focus is visible everywhere */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #E8EDF3;outline-offset:2px;border-radius:6px}

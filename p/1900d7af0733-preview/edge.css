@@ -1,0 +1,28 @@
+/* ===== Edge engine (separate module: edge.js / edge.json). Safe to remove: delete these 2 files + the 2 tags in index.html ===== */
+#edgeEngine{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s2);border-top:2px solid var(--acc);padding-top:var(--s2)}
+#edgeEngine .eh{display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+#edgeEngine .eh h2{font-size:var(--f16)}
+.ee-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s2);align-items:start}
+.ee-st{display:inline-block;font:700 12px/1.4 var(--mono);letter-spacing:.5px;padding:0 5px;border:1px solid currentColor}
+.ee-st.LIVE,.ee-v.PASS{color:var(--long)}.ee-st.PAPER{color:var(--sub)}.ee-st.PAUSED,.ee-v.VETO{color:var(--short)}.ee-v.CAUTION{color:var(--acc)}
+.ee-v{font:700 var(--f13) var(--mono);letter-spacing:.5px}
+.ee-health{display:flex;gap:6px;flex-wrap:wrap;padding:var(--s1) var(--s2)}
+.ee-h{font:600 12px/1.4 var(--mono);padding:1px 5px;border:1px solid var(--line2);color:var(--sub)}
+.ee-h.broken{color:var(--short);border-color:var(--short)}.ee-h.fb{color:var(--acc);border-color:rgba(139,154,171,.5)}
+.ee-list{list-style:none;margin:0;padding:0}
+.ee-list li{padding:6px var(--s2);border-top:1px solid var(--line);display:flex;gap:var(--s1);align-items:baseline;flex-wrap:wrap}
+.ee-list li:first-child{border-top:0}
+.ee-list .w{color:var(--sub);font-size:var(--f11);flex-basis:100%}
+.ee-imp{font:700 12px/1.4 var(--mono);padding:0 4px;border:1px solid currentColor}.ee-imp.high{color:var(--short)}.ee-imp.medium{color:var(--acc)}.ee-imp.low{color:var(--sub)}
+.ee-ov{font:700 12px/1.4 var(--mono);color:var(--bg);background:var(--acc);padding:0 4px}
+.ee-warn{background:rgba(240,96,93,.08);border:1px solid var(--short);color:var(--hi);padding:var(--s1) var(--s2);font-size:var(--f11)}
+.ee-degen-lbl{background:rgba(240,96,93,.12);border:1px solid var(--short);color:var(--short);font:700 var(--f11) var(--mono);padding:4px var(--s2);letter-spacing:.5px}
+.ee-bar{display:inline-block;height:6px;background:var(--line2);width:80px;vertical-align:middle}.ee-bar>i{display:block;height:100%;background:var(--short)}
+table.ee-t{width:100%;border-collapse:collapse;font-size:var(--f11)}
+table.ee-t th{color:var(--muted);font-weight:600;text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)}
+table.ee-t td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.ee-t td.r,table.ee-t th.r{text-align:right;font-family:var(--mono)}
+.ee-ro{margin:var(--s1) var(--s2) var(--s2);border:1px solid var(--line2);padding:var(--s1) var(--s2);font-size:var(--f11)}
+.ee-ro summary{cursor:pointer;display:flex;gap:var(--s1);align-items:baseline;flex-wrap:wrap}
+.ee-ro ul{margin:6px 0 0;padding-left:16px}.ee-ro li{margin:2px 0}
+@media (max-width:900px){.ee-grid{grid-template-columns:1fr}table.ee-t .hm{display:none}}

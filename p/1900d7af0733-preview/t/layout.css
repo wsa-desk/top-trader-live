@@ -1,0 +1,38 @@
+/* ===== Layout polish (separate module: layout.css / layout.js). Remove = delete these 2 files + 2 tags in index.html =====
+   Goal: no blank gaps. Panels size to their content; two-column rows are re-packed by layout.js so a short card never sits
+   beside a tall one; long lists flow into as many columns as fit; empty panels collapse. Midnight Gold tokens unchanged. */
+.lay-col{display:flex;flex-direction:column;gap:var(--s2);min-width:0;align-items:stretch}
+.lay-col>*{margin:0}
+.lay-packed{align-items:start}
+.lay-stack{grid-template-columns:minmax(0,1fr)!important}
+.lay-hide{display:none!important}
+/* cards never stretch to a neighbour's height */
+.grid-2,.grid-2.even,.grid-2.top,.cp-grid,.ee-grid,.grid-3{align-items:start}
+.grid-2>.card,.lay-col>.card{display:block}
+.card-f{margin-top:0}
+/* tidy, even vertical rhythm between top-level blocks */
+#panel-summary>*{margin-top:0;margin-bottom:0}
+#panel-summary>.sec-h{margin:var(--s1) 0 calc(var(--s1)*-1);padding-top:var(--s1)}
+#panel-summary>[hidden],#panel-summary>:empty{display:none}
+/* long lists use the width: crowd / queue cards, risk-officer blocks, style cards */
+.cp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));grid-auto-flow:dense;align-items:start;gap:var(--s1)}
+#ee-risk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 var(--s2);align-items:start}
+#ee-risk>.card-h,#ee-risk>.note,#ee-risk>.pad{grid-column:1/-1}
+#ee-risk>.ee-ro{margin:var(--s1) 0 var(--s1) 0}
+#ee-risk>.ee-ro:nth-of-type(odd){margin-left:var(--s2)}
+.cp-styles{grid-auto-flow:dense}
+/* notes under cards: no oversized padding */
+.cp-note{margin:0;padding:var(--s1) var(--s2)}
+.card .pad:empty,.cp-empty:empty{display:none}
+/* mobile: tighter, nothing wider than the screen */
+@media (max-width:700px){
+  #panel-summary.active{gap:var(--s1)}
+  .cp-cards{grid-template-columns:1fr}
+  #ee-risk{grid-template-columns:1fr}
+  #ee-risk>.ee-ro:nth-of-type(odd){margin-left:0}
+  #ee-risk>.ee-ro{margin-left:var(--s1);margin-right:var(--s1)}
+  .card,.grid-2,.col,.lay-col{max-width:100%;min-width:0}
+}
+
+/* public page: keep the personal book / plan / you-vs-them block off the page */
+.is-private,#sec-you,#bookRow,#planCard,#copyYou{display:none!important}

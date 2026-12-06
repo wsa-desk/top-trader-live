@@ -1,0 +1,69 @@
+/* Mobile batch 3 (30 Nov 2026), loaded after m2.css. Acts on the second-opinion review of batch 2:
+   one-line count instead of the intro, quieter page tabs, counts that match, no redundant Open pill, neutral side
+   marker (colour only on a small glyph; orange and green stay for R), a stop-to-target bar, a slimmer expanded row,
+   and three Desk numbers. Terminal palette only; yellow stays reserved for Enter now. Desktop is meant to look as before. */
+@media(min-width:900px){.ct-m-only{display:none!important}}
+@media(max-width:899px){.ct-d-only{display:none!important}}
+
+/* side marker: neutral word, small coloured glyph */
+.ct-side{display:inline-flex;align-items:center;gap:4px;font:500 13px/1 var(--sans);color:var(--muted)}
+.ct-side i{font-style:normal;font-size:12px;line-height:1}
+.ct-side i.up{color:var(--long)} .ct-side i.down{color:var(--short)}
+.ct-flag2{font:500 12px/1 var(--sans);color:var(--muted);border:0;cursor:help}
+.ct-flag2::before{content:"· "}
+
+/* expanded row */
+.ct-mind{margin:0;font:400 15px/1.5 var(--sans);color:var(--text)}
+.ct-body .ct-dl{margin-top:12px}
+
+.ct-about-btn{display:none}
+/* stop-to-target bar (mobile rows only) */
+.ct-bar{display:none}
+.ct-wt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media(max-width:899px){
+  /* page head: title + About; the intro opens on demand */
+  html[data-page=calls] .ttl-page-head .ttl-kicker{display:none}
+  .ct-titlerow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .ct-titlerow h1{margin:0}
+  .ct-about-btn{display:inline-flex;align-items:center;appearance:none;border:0;background:transparent;color:var(--muted);font:500 14px/1 var(--sans);min-height:44px;padding:0 0 0 12px;cursor:pointer}
+  .ct-about-btn[aria-expanded=true]{color:var(--hi)}
+  .ct-about{display:none;margin-top:8px}
+  .ct-about.is-open{display:block}
+  .ct-about a{color:var(--hi);white-space:nowrap}
+  html[data-page=calls] .ttl-page-head{margin-bottom:8px}
+
+  /* Calls / Copy queue / Alerts as quiet text tabs */
+  html[data-page=calls] .ttl-sec>.ttl-seg{background:none;border:0;border-bottom:1px solid var(--line-soft);border-radius:0;padding:0;gap:24px}
+  html[data-page=calls] .ttl-sec>.ttl-seg .ttl-thumb{display:none}
+  html[data-page=calls] .ttl-sec>.ttl-seg button{padding:0;border-radius:0;font:500 14px/1 var(--sans);color:var(--muted)}
+  html[data-page=calls] .ttl-sec>.ttl-seg button[aria-selected=true]{color:var(--hi);box-shadow:inset 0 -2px 0 var(--hi)}
+  html[data-page=calls] .ttl-panel{margin-top:16px!important}
+
+  /* one-line count and freshness */
+  .ct-sum{margin:0;font:600 17px/1.3 var(--sans);color:var(--hi)}
+  .ct-sum b{font:600 17px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+  .ct-sum b.enter{color:var(--enter)}
+  .ct-freshline{margin:4px 0 12px;font:400 13px/1.4 var(--sans);color:var(--muted)}
+  .ct-tabs{margin-bottom:4px}
+
+  /* tighter rows: three or more above the fold */
+  .ct-row>summary{padding:12px 0;row-gap:8px}
+  .ct-id .sym{font-size:17px}
+  .ct-row.is-enter{margin:8px 0}
+  .ct-when{gap:10px}
+  .ct-bar{display:block;position:relative;flex:0 0 72px;height:12px}
+  .ct-bar .trk{position:absolute;left:0;right:0;top:5px;height:2px;border-radius:1px;background:var(--line2)}
+  .ct-bar .tick{position:absolute;top:2px;width:1px;height:8px;background:var(--muted)}
+  .ct-bar .dot{position:absolute;top:2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--text)}
+  .ct-bar .dot.pos{background:var(--long)} .ct-bar .dot.neg{background:var(--short)}
+  .ct-bar.is-empty{visibility:hidden}
+
+  /* Desk numbers */
+  .dk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+  .dk-tile{background:var(--panel);border-radius:12px;padding:12px;min-width:0}
+  .dk-tile .k{display:block;text-transform:none;letter-spacing:0;font:500 12px/1.2 var(--sans);color:var(--muted)}
+  .dk-tile .v{display:block;margin-top:6px;font:600 22px/1.1 var(--mono);color:var(--hi);font-variant-numeric:tabular-nums}
+  .dk-tile .s{display:block;margin-top:4px;font:400 12px/1.3 var(--sans);color:var(--muted)}
+  .dk-tiles:empty{display:none}
+}
