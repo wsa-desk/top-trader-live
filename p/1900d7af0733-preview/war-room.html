@@ -188,6 +188,11 @@ a{color:inherit}
 .music-btn.on .eq i:nth-child(4){animation-duration:.6s;animation-delay:.03s}
 @keyframes eq{from{height:3px}to{height:12px}}
 #musicVol{width:72px;height:24px;margin:0;padding:0;accent-color:var(--ac);cursor:pointer;background:transparent}
+/*wf-music-css-r2*/
+.music-sel{height:32px;max-width:142px;padding:0 8px;border-radius:8px;border:1px solid var(--ln,#2a2a2a);background:var(--s2,#141414);color:var(--txt,#e6edf3);font:600 12px/1 inherit;cursor:pointer}
+.music-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media (max-width:1100px){.music-sel{max-width:118px;font-size:11px;padding:0 6px}}
+/* /wf-music-css-r2 */
 @media (max-width:1100px){.music-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}#musicVol{width:56px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bg,.scan{animation:none!important}.draw{stroke-dashoffset:0}}
 </style>
@@ -207,16 +212,19 @@ a{color:inherit}
     <div class="health" id="health"></div>
     <button class="btn" id="arm" title="Sound + toast on Open / Close / Flip, max one per 30s">🔈 Arm pings</button>
     <button class="btn ghost" id="test" title="Play a test ping">Test</button>
-    <div class="music" id="music">
-      <button type="button" class="btn music-btn" id="musicBtn" aria-pressed="false" title="Dark lofi floor ambience, loops while on">
+    <div class="music" id="music"><!--wf-music-html-r2-->
+      <button type="button" class="btn music-btn" id="musicBtn" aria-pressed="false" title="Floor music, loops while on">
         <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="music-lbl">Lo-fi</span>
+        <span class="music-lbl">Music</span>
       </button>
+      <label class="music-hide" for="musicSel">Track</label>
+      <select id="musicSel" class="music-sel" aria-label="Floor music">
+        <option value="lofi">Lo-fi</option>
+        <option value="hiphop">Dark hip-hop</option>
+        <option value="synth">Synthwave</option>
+      </select>
       <input type="range" id="musicVol" min="0" max="100" value="35" step="1" aria-label="Music volume">
-      <audio id="musicEl" preload="none" loop playsinline>
-        <source src="watchfloor-lofi.ogg" type="audio/ogg">
-        <source src="watchfloor-lofi.mp3" type="audio/mpeg">
-      </audio>
+      <audio id="musicEl" preload="none" loop playsinline></audio>
     </div>
     <div class="pbar" id="pbar"></div>
   </header>
@@ -460,11 +468,14 @@ if(DEMO){const W=["DEMO-A","DEMO-B"],C=["BTC","ETH","SOL","HYPE"],A=["OPEN","ADD
     if(e.act==="FLIP")e.from=e.side==="LONG"?"SHORT":"LONG";S.demoEv.unshift(e);renderTape(false);handleNew([e]);
     const card=document.querySelector(".w");if(card){card.classList.remove("glow");void card.offsetWidth;card.classList.add("glow")}},7000)}
 /* ---------- floor ambience ---------- */
-const MUSIC={on:false,vol:Math.min(1,Math.max(0,parseFloat(localStorage.getItem("wf_music_vol")||"0.35")||0.35)),ctx:null,buf:null,src:null,gain:null,want:localStorage.getItem("wf_music")==="1",loading:null};
-function musicUI(){const b=$("#musicBtn");if(!b)return;b.classList.toggle("on",MUSIC.on);b.setAttribute("aria-pressed",MUSIC.on?"true":"false");const l=b.querySelector(".music-lbl");if(l)l.textContent=MUSIC.on?"On":"Lo-fi"}
+/*wf-music-js-r2*/
+const TRACKS={lofi:{label:"Lo-fi",title:"Dark lofi floor ambience, loops while on",files:["watchfloor-lofi.ogg","watchfloor-lofi.mp3"]},hiphop:{label:"Dark hip-hop",title:"Dark lo-fi hip hop with heavier beats and bass, loops while on",files:["watchfloor-hiphop.ogg","watchfloor-hiphop.mp3"]},synth:{label:"Synthwave",title:"Dark night-drive synthwave, loops while on",files:["watchfloor-synthwave.ogg","watchfloor-synthwave.mp3"]}};
+const MUSIC={on:false,vol:Math.min(1,Math.max(0,parseFloat(localStorage.getItem("wf_music_vol")||"0.35")||0.35)),ctx:null,buf:null,src:null,gain:null,want:localStorage.getItem("wf_music")==="1",loading:null,track:TRACKS[localStorage.getItem("wf_music_track")]?localStorage.getItem("wf_music_track"):"lofi"};
+function musicUI(){const b=$("#musicBtn");if(!b)return;b.classList.toggle("on",MUSIC.on);b.setAttribute("aria-pressed",MUSIC.on?"true":"false");const t=TRACKS[MUSIC.track]||TRACKS.lofi;b.title=t.title;const l=b.querySelector(".music-lbl");if(l)l.textContent=MUSIC.on?"On":"Music";const s=$("#musicSel");if(s&&s.value!==MUSIC.track)s.value=MUSIC.track}
 function trimLoop(buf){const ch=buf.getChannelData(0),sr=buf.sampleRate,thr=8e-4;let a=0,b=ch.length-1;while(a<b&&Math.abs(ch[a])<thr)a++;while(b>a&&Math.abs(ch[b])<thr)b--;a=Math.max(0,a-16);b=Math.min(ch.length-1,b+16);const n=b-a+1;if(n<sr*8||n>=ch.length)return buf;const out=MUSIC.ctx.createBuffer(buf.numberOfChannels,n,sr);for(let c=0;c<buf.numberOfChannels;c++)out.getChannelData(c).set(buf.getChannelData(c).subarray(a,b+1));return out}
 function musicLoad(){if(MUSIC.buf)return Promise.resolve(MUSIC.buf);if(MUSIC.loading)return MUSIC.loading;MUSIC.ctx=MUSIC.ctx||new (window.AudioContext||window.webkitAudioContext)();
-  MUSIC.loading=(async()=>{let last;for(const u of ["watchfloor-lofi.ogg","watchfloor-lofi.mp3"]){try{const r=await fetch(u);if(!r.ok){last=r.status;continue}MUSIC.buf=trimLoop(await MUSIC.ctx.decodeAudioData(await r.arrayBuffer()));return MUSIC.buf}catch(e){last=e}}throw last||new Error("music missing")})();
+  const files=(TRACKS[MUSIC.track]||TRACKS.lofi).files;
+  MUSIC.loading=(async()=>{let last;for(const u of files){try{const r=await fetch(u);if(!r.ok){last=r.status;continue}MUSIC.buf=trimLoop(await MUSIC.ctx.decodeAudioData(await r.arrayBuffer()));return MUSIC.buf}catch(e){last=e}}throw last||new Error("music missing")})();
   return MUSIC.loading}
 function musicKill(){try{if(MUSIC.src)MUSIC.src.stop()}catch(e){}MUSIC.src=null}
 async function musicStart(){await musicLoad();if(MUSIC.ctx.state==="suspended")await MUSIC.ctx.resume();musicKill();
@@ -473,11 +484,14 @@ async function musicStart(){await musicLoad();if(MUSIC.ctx.state==="suspended")a
   MUSIC.src=src;MUSIC.gain=g;MUSIC.on=true;localStorage.setItem("wf_music","1");musicUI()}
 function musicStop(){musicKill();MUSIC.on=false;localStorage.setItem("wf_music","0");musicUI()}
 function musicToggle(){if(MUSIC.on)musicStop();else musicStart().catch(()=>{toast("MUSIC","Could not load floor ambience.")})}
+function musicSetTrack(id){if(!TRACKS[id]||id===MUSIC.track){musicUI();return}MUSIC.track=id;localStorage.setItem("wf_music_track",id);MUSIC.buf=null;MUSIC.loading=null;musicKill();musicUI();if(MUSIC.on||MUSIC.want){MUSIC.on=false;musicStart().catch(()=>{toast("MUSIC","Could not load floor ambience.")})}}
 $("#musicBtn").onclick=()=>musicToggle();
 $("#musicVol").value=String(Math.round(MUSIC.vol*100));
 $("#musicVol").addEventListener("input",e=>{MUSIC.vol=Math.max(0,Math.min(1,(+e.target.value||0)/100));localStorage.setItem("wf_music_vol",String(MUSIC.vol));if(MUSIC.gain&&MUSIC.ctx)MUSIC.gain.gain.setTargetAtTime(MUSIC.vol,MUSIC.ctx.currentTime,.04)});
-if(MUSIC.want){const resume=e=>{if(e.target.closest("#musicBtn,#musicVol"))return;musicStart().catch(()=>{})};document.addEventListener("pointerdown",resume,{once:true,capture:true})}
+const sel=$("#musicSel");if(sel){sel.value=MUSIC.track;sel.addEventListener("change",e=>musicSetTrack(e.target.value))}
+if(MUSIC.want){const resume=e=>{if(e.target.closest("#musicBtn,#musicVol,#musicSel"))return;musicStart().catch(()=>{})};document.addEventListener("pointerdown",resume,{once:true,capture:true})}
 musicUI();
+/* /wf-music-js-r2 */
 setArm();poll().catch(()=>{}).finally(schedule);
 })();
 </script>
