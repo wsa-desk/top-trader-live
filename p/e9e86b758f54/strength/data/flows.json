@@ -1,6 +1,6 @@
 {
  "version": "flows-live-1",
- "generated": "2026-12-13 02:30 UK",
+ "generated": "2026-12-14 04:49 UK",
  "label": "Context, not a signal",
  "tiles": [
   "etf",
@@ -475,17 +475,12 @@
   "source": {
    "name": "Farside Investors (public page)",
    "url": "https://farside.co.uk/bitcoin-etf-flow-all-data/",
-   "fetched": "2026-12-13T02:30:16+00:00",
+   "fetched": "2026-12-14T04:49:30+00:00",
    "note": "Published after the US close; the latest row is the last full trading day. SoSoValue blocks automated reads (Cloudflare), so it is not used. Glassnode's free ETF series disagrees with Farside on several days, so Farside is primary."
   }
  },
  "oldcoin": {
   "days": [
-   {
-    "date": "2026-11-29",
-    "old8": 138.0,
-    "old15": 22.0
-   },
    {
     "date": "2026-11-30",
     "old8": 407.0,
@@ -548,16 +543,21 @@
    },
    {
     "date": "2026-12-12",
-    "old8": 1350.0,
-    "old15": 124.0
+    "old8": 1355.0,
+    "old15": 125.0
+   },
+   {
+    "date": "2026-12-13",
+    "old8": 320.0,
+    "old15": 3.0
    }
   ],
   "today_partial": {
-   "date": "2026-12-12",
-   "old8": 1350.0
+   "date": "2026-12-13",
+   "old8": 320.0
   },
-  "pct_rank_last": 98.0,
-  "last_complete": "2026-12-12",
+  "pct_rank_last": 89.0,
+  "last_complete": "2026-12-13",
   "days_ge1000_since_2019": 96,
   "events": [
    {
@@ -682,7 +682,7 @@
   "source": {
    "name": "checkonchain public 'Revived Supply' chart (daily, by age band), inverted from its 15-day smoothing; Kairos posts for labels",
    "url": "https://charts.checkonchain.com/btconchain/supply/revived_supply_0_supply/revived_supply_0_supply_light.html",
-   "fetched": "2026-12-13T02:30:17+00:00",
+   "fetched": "2026-12-14T04:49:31+00:00",
    "note": "Amounts are automated and cross-checked against Kairos' reported moves; checkonchain gives no destination, so 'custody move' vs 'exchange route' labels exist only where Kairos posted one. Glassnode's free tier shows only the last 30 days of revived supply, via MCP (snapshot below)."
   },
   "labels_note": "Where a move is labelled 'custody move' or 'exchange route', that reading is Kairos Research's, not ours."
