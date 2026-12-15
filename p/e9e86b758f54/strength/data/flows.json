@@ -1,6 +1,6 @@
 {
  "version": "flows-live-1",
- "generated": "2026-12-14 04:49 UK",
+ "generated": "2026-12-15 02:33 UK",
  "label": "Context, not a signal",
  "tiles": [
   "etf",
@@ -10,23 +10,18 @@
   "btc": {
    "key": "btc",
    "label": "BTC spot ETFs",
-   "last_date": "2026-12-11",
-   "last_flow": -197.2,
+   "last_date": "2026-12-14",
+   "last_flow": -135.1,
    "q05": -539.8,
    "q10": -429.6,
    "extreme_last": false,
-   "sum7": -680.0,
+   "sum7": -99.5,
    "sum7_q05": -2288.2,
    "sum7_extreme": false,
-   "last_pct_rank_252": 30.0,
-   "streak_down_days": 2,
-   "sum30": -7651.0,
+   "last_pct_rank_252": 37.0,
+   "streak_down_days": 3,
+   "sum30": -7142.9,
    "days": [
-    {
-     "date": "2026-11-25",
-     "flow": -453.0,
-     "extreme": false
-    },
     {
      "date": "2026-11-27",
      "flow": -389.0,
@@ -81,6 +76,11 @@
      "date": "2026-12-11",
      "flow": -197.2,
      "extreme": false
+    },
+    {
+     "date": "2026-12-14",
+     "flow": -135.1,
+     "extreme": false
     }
    ],
    "extreme_days_90d": [
@@ -114,7 +114,6 @@
     }
    ],
    "series60": [
-    433.0,
     999.0,
     714.7,
     346.9,
@@ -173,10 +172,10 @@
     418.2,
     177.1,
     -40.8,
-    -197.2
+    -197.2,
+    -135.1
    ],
    "series60_dates": [
-    "2026-09-18",
     "2026-09-21",
     "2026-09-22",
     "2026-09-23",
@@ -235,31 +234,27 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
    ],
    "since": "2024-01-11",
-   "n_days": 749
+   "n_days": 750
   },
   "eth": {
    "key": "eth",
    "label": "ETH spot ETFs",
-   "last_date": "2026-12-11",
-   "last_flow": -3.0,
+   "last_date": "2026-12-14",
+   "last_flow": -36.9,
    "q05": -149.5,
    "q10": -110.1,
    "extreme_last": false,
-   "sum7": -247.0,
+   "sum7": -128.6,
    "sum7_q05": -576.3,
    "sum7_extreme": false,
-   "last_pct_rank_252": 55.0,
-   "streak_down_days": 1,
-   "sum30": -1898.9,
+   "last_pct_rank_252": 38.0,
+   "streak_down_days": 2,
+   "sum30": -1780.1,
    "days": [
-    {
-     "date": "2026-11-25",
-     "flow": -68.5,
-     "extreme": false
-    },
     {
      "date": "2026-11-27",
      "flow": -69.4,
@@ -314,6 +309,11 @@
      "date": "2026-12-11",
      "flow": -3.0,
      "extreme": false
+    },
+    {
+     "date": "2026-12-14",
+     "flow": -36.9,
+     "extreme": false
     }
    ],
    "extreme_days_90d": [
@@ -335,7 +335,6 @@
     }
    ],
    "series60": [
-    143.7,
     270.0,
     162.2,
     104.5,
@@ -394,10 +393,10 @@
     -10.3,
     6.1,
     19.1,
-    -3.0
+    -3.0,
+    -36.9
    ],
    "series60_dates": [
-    "2026-09-18",
     "2026-09-21",
     "2026-09-22",
     "2026-09-23",
@@ -456,10 +455,11 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
    ],
    "since": "2024-07-23",
-   "n_days": 611
+   "n_days": 612
   },
   "test": {
    "day_n_indep": 30,
@@ -475,17 +475,12 @@
   "source": {
    "name": "Farside Investors (public page)",
    "url": "https://farside.co.uk/bitcoin-etf-flow-all-data/",
-   "fetched": "2026-12-14T04:49:30+00:00",
+   "fetched": "2026-12-15T02:33:02+00:00",
    "note": "Published after the US close; the latest row is the last full trading day. SoSoValue blocks automated reads (Cloudflare), so it is not used. Glassnode's free ETF series disagrees with Farside on several days, so Farside is primary."
   }
  },
  "oldcoin": {
   "days": [
-   {
-    "date": "2026-11-30",
-    "old8": 407.0,
-    "old15": 0.0
-   },
    {
     "date": "2026-12-01",
     "old8": 555.0,
@@ -548,17 +543,22 @@
    },
    {
     "date": "2026-12-13",
-    "old8": 320.0,
+    "old8": 583.0,
     "old15": 3.0
+   },
+   {
+    "date": "2026-12-14",
+    "old8": 1676.0,
+    "old15": 12.0
    }
   ],
   "today_partial": {
-   "date": "2026-12-13",
-   "old8": 320.0
+   "date": "2026-12-14",
+   "old8": 1676.0
   },
-  "pct_rank_last": 89.0,
-  "last_complete": "2026-12-13",
-  "days_ge1000_since_2019": 96,
+  "pct_rank_last": 99.0,
+  "last_complete": "2026-12-14",
+  "days_ge1000_since_2019": 97,
   "events": [
    {
     "date": "2026-12-05",
@@ -682,7 +682,7 @@
   "source": {
    "name": "checkonchain public 'Revived Supply' chart (daily, by age band), inverted from its 15-day smoothing; Kairos posts for labels",
    "url": "https://charts.checkonchain.com/btconchain/supply/revived_supply_0_supply/revived_supply_0_supply_light.html",
-   "fetched": "2026-12-14T04:49:31+00:00",
+   "fetched": "2026-12-15T02:33:03+00:00",
    "note": "Amounts are automated and cross-checked against Kairos' reported moves; checkonchain gives no destination, so 'custody move' vs 'exchange route' labels exist only where Kairos posted one. Glassnode's free tier shows only the last 30 days of revived supply, via MCP (snapshot below)."
   },
   "labels_note": "Where a move is labelled 'custody move' or 'exchange route', that reading is Kairos Research's, not ours."
