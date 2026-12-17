@@ -1,9 +1,9 @@
 {
- "asof_note": "Coin Metrics to 2026-12-13 close; latest point 2026-12-13 is checkonchain's (intraday, may revise)",
+ "asof_note": "Coin Metrics to 2026-12-16 close; latest point 2026-12-16 is checkonchain's (intraday, may revise)",
  "version": "v1.2-PREVIEW",
- "generated": "2026-12-14 04:49 UK",
- "asof": "2026-12-13",
- "btc_close": 47662.0,
+ "generated": "2026-12-17 02:28 UK",
+ "asof": "2026-12-16",
+ "btc_close": 43947.0,
  "method": "METHOD_v1_2.md (frozen 2026-12-05 10:31 UK, sha256 27b03ddf\u2026)",
  "statuses": {
   "capitulation": {
@@ -13,23 +13,23 @@
     {
      "k": "C1",
      "label": "Realised-loss intensity > trailing-3y p90",
-     "value": "RLI 33.5 bp of realised cap/day (7d) vs p90 7.5",
+     "value": "RLI 34.0 bp of realised cap/day (7d) vs p90 7.5",
      "lit": true
     },
     {
      "k": "C2",
      "label": "MVRV or STH-MVRV in bottom 10% of history",
-     "value": "MVRV 0.937 (pct 10.6%), STH-MVRV 0.781 (pct 7.9%)",
+     "value": "MVRV 0.874 (pct 7.6%), STH-MVRV 0.740 (pct 4.7%)",
      "lit": true
     },
     {
      "k": "C3",
      "label": "Supply in profit in bottom 10% of history",
-     "value": "45.8% in profit = 54.2% in loss (pct 4.0%)",
+     "value": "39.1% in profit = 60.9% in loss (pct 0.1%)",
      "lit": true
     }
    ],
-   "last_capday": "2026-12-13"
+   "last_capday": "2026-12-16"
   },
   "reclaim_20w": {
    "on": false,
@@ -39,43 +39,43 @@
    "ath_close": 124824.0,
    "drawdown_pct": -65.7,
    "first_weekly_reclaim_since_low": null,
-   "last_weekly_close": 46335.0,
-   "last_weekly_close_date": "2026-12-06",
-   "sma20w_at_last_close": 72597.0,
-   "sma20w_now": 71714.0,
+   "last_weekly_close": 47662.0,
+   "last_weekly_close_date": "2026-12-13",
+   "sma20w_at_last_close": 71714.0,
+   "sma20w_now": 70739.0,
    "confirmed": false,
    "two_closes_above": false,
    "sma_sloping_up": false,
-   "sma_wow_pct": -1.25,
+   "sma_wow_pct": -1.22,
    "confirm_rule": "CONFIRMED only after 2 consecutive weekly closes above the 20W SMA (both after the drawdown low) AND the 20W SMA itself higher than the week before. Added after the backtest, so judged on new data only.",
-   "dist_last_close_pct": -36.2,
-   "dist_price_to_sma_pct": 50.5,
+   "dist_last_close_pct": -33.5,
+   "dist_price_to_sma_pct": 61.0,
    "rule": "Weekly close above the 20-week SMA after a drawdown low (drawdown from the cycle ATH of at least 50%). The low is the lowest daily close since the ATH, so a new low resets it."
   },
   "alt_rotation": {
    "status": "BROAD",
-   "asof": "2026-12-13",
+   "asof": "2026-12-16",
    "universe_n": 40,
    "universe_note": "top-40 of the v1.0 main cohort by PIT rank (ex BTC/ETH/stables/exchange tokens); dead coins dropped after last trade",
-   "R1_30": 65.0,
+   "R1_30": 82.0,
    "R1_90": 55.0,
-   "R2_vs_sma50_pct": 1.7,
+   "R2_vs_sma50_pct": 4.4,
    "R2_above": true,
-   "R3_ex_top3": 62.0,
-   "ethbtc": 0.03088,
+   "R3_ex_top3": 81.0,
+   "ethbtc": 0.03089,
    "ethbtc_above50": true,
-   "btc_dom": 55.4,
-   "btc_dom_ex_stables": 66.2,
+   "btc_dom": 54.3,
+   "btc_dom_ex_stables": 65.7,
    "btc_dom_note": "CMC dominance rescaled: BTC mcap / (total mcap - DefiLlama stablecoin supply)"
   }
  },
  "details": {
   "absorption": {
    "on": false,
-   "sopr7": 0.917,
+   "sopr7": 0.904,
    "streak_ge1": 0,
-   "spike_date": "2026-12-13",
-   "spike_close": 47662.0,
+   "spike_date": "2026-12-16",
+   "spike_close": 43947.0,
    "rule": "SOPR 7d mean >= 1 for 7 straight closes, no close below the loss-spike close since the spike"
   },
   "trend_repair_old": {
@@ -84,21 +84,21 @@
    "checks": [
     {
      "label": "Close > STH cost basis",
-     "value": "47,662 vs 61,201",
+     "value": "43,947 vs 59,520",
      "lit": false,
-     "gap_pct": 28.4
+     "gap_pct": 35.4
     },
     {
      "label": "Weekly close > bull-market support band (max 20W SMA, 21W EMA)",
      "value": "wk close 47,662 (2026-12-13) vs band 71,714",
      "lit": false,
-     "gap_pct": 50.5
+     "gap_pct": 63.2
     },
     {
      "label": "Close > 365D SMA",
-     "value": "47,662 vs 73,253",
+     "value": "43,947 vs 72,901",
      "lit": false,
-     "gap_pct": 53.7
+     "gap_pct": 65.9
     }
    ]
   }
@@ -111,11 +111,11 @@
   "on": true,
   "since_by_history": "2026-06-05",
   "C1": true,
-  "C2_mvrv": false,
+  "C2_mvrv": true,
   "C3": true,
   "log": "data_v1_2/paper_v1_2_1_log.csv",
   "insample_posthoc": "Episode starts: 2018-11-22 (23d before the Dec-2018 low), 2020-03-15, 2022-06-16 (146d before the Nov-2022 low), 2026-06-05. Chosen after seeing results, so not evidence.",
-  "log_rows": 6
+  "log_rows": 9
  },
  "hindsight_20w": {
   "2015": {
@@ -154,7 +154,7 @@
    {
     "label": "Mayer < 0.8",
     "lit": true,
-    "value": "0.68"
+    "value": "0.63"
    },
    {
     "label": "Breadth: < 10% of top-100 above 50D MA",
@@ -166,56 +166,56 @@
  "cost_basis": [
   {
    "label": "STH cost basis",
-   "value": 61201.0,
-   "pct_vs_price": 28.4
+   "value": 59520.0,
+   "pct_vs_price": 35.4
   },
   {
    "label": "True Market Mean",
-   "value": 70957.0,
-   "pct_vs_price": 48.9
+   "value": 69983.0,
+   "pct_vs_price": 59.2
   },
   {
    "label": "Cointime price",
-   "value": 58881.0,
-   "pct_vs_price": 23.5
+   "value": 59272.0,
+   "pct_vs_price": 34.9
   },
   {
    "label": "Realised price",
-   "value": 50906.0,
-   "pct_vs_price": 6.8
+   "value": 50364.0,
+   "pct_vs_price": 14.6
   }
  ],
  "derivatives": {
   "venues": [
    {
     "venue": "Binance",
-    "oi_btc": 104835.0,
-    "funding_8h": 2.372e-05,
-    "funding_8h_pct": 0.0024
+    "oi_btc": 114873.0,
+    "funding_8h": 3.454e-05,
+    "funding_8h_pct": 0.0035
    },
    {
     "venue": "Bybit",
-    "oi_btc": 73058.0,
-    "funding_8h": 4.879e-05,
-    "funding_8h_pct": 0.0049
+    "oi_btc": 67694.0,
+    "funding_8h": 0.0001,
+    "funding_8h_pct": 0.01
    },
    {
     "venue": "OKX",
-    "oi_btc": 32214.0,
-    "funding_8h": 1.1861505292e-06,
-    "funding_8h_pct": 0.0001
+    "oi_btc": 31382.0,
+    "funding_8h": 3.91378478368e-05,
+    "funding_8h_pct": 0.0039
    },
    {
     "venue": "Hyperliquid",
-    "oi_btc": 42588.0,
-    "funding_8h": 6.55352e-05,
+    "oi_btc": 47880.0,
+    "funding_8h": 0.0001,
     "note": "HL funds hourly; x8 to 8h",
-    "funding_8h_pct": 0.0066
+    "funding_8h_pct": 0.01
    }
   ],
-  "oi_btc_total": 252695.0,
-  "oi_pct_of_supply": 1.26,
-  "funding_oiw_8h_pct": 0.0035,
+  "oi_btc_total": 261829.0,
+  "oi_pct_of_supply": 1.3,
+  "funding_oiw_8h_pct": 0.0064,
   "note": "BTC-margined/USDC books and CME not included; OI/mcap = OI in BTC / circulating supply (same ratio, price-free)",
   "cme_basis": {
    "asof": "2026-12-05 04:00:00",
@@ -227,18 +227,18 @@
    "note": "median of last 24 matched hourly bars, Yahoo BTC=F front vs BTC-USD; expiry assumed 2026-12-25 (last-Friday rule) -> approximate"
   },
   "cftc_lev_funds": {
-   "asof": "2026-12-08",
-   "net": -2688,
-   "pct_156w": 97.0,
+   "asof": "2026-12-14",
+   "net": -2689,
+   "pct_156w": 96.0,
    "source": "CFTC TFF, CME Bitcoin (133741), leveraged funds long-short"
   }
  },
  "vol": {
-  "dvol": 66.4,
-  "dvol_asof": "2026-12-14",
+  "dvol": 71.7,
+  "dvol_asof": "2026-12-17",
   "dvol_pct_365d": 97.0,
-  "skew_25d": 14.9,
-  "skew_expiry": "2027-01-01",
+  "skew_25d": 17.1,
+  "skew_expiry": "2027-01-29",
   "skew_note": "25d put IV minus 25d call IV, ~30d expiry, BS delta from Deribit mark IV (snapshot, no free history)"
  },
  "macro": [
@@ -246,19 +246,19 @@
    "label": "Fed funds target range",
    "value": 4.25,
    "display": "4.00\u20134.25%",
-   "asof": "2026-12-13",
+   "asof": "2026-12-16",
    "source": "FRED DFEDTARL/DFEDTARU",
    "note": "verified vs Fed statement 16 Sep 2026 (raise to 3\u00be\u20134%)"
   },
   {
    "label": "Fed net liquidity (WALCL \u2212 TGA \u2212 RRP)",
-   "value": 5875.0,
-   "display": "5,875 $bn \u00b7 4w +31 \u00b7 13w +19",
+   "value": 5866.0,
+   "display": "5,866 $bn \u00b7 4w +41 \u00b7 13w -4",
    "asof": "2026-12-09",
    "source": "FRED WALCL, WTREGEN, RRPONTSYD",
    "note": "shown as change, not level",
-   "chg_4w": 31.0,
-   "chg_13w": 19.0
+   "chg_4w": 41.0,
+   "chg_13w": -4.0
   },
   {
    "label": "Bank reserves (WRESBAL)",
@@ -270,9 +270,9 @@
   },
   {
    "label": "SOFR \u2212 IORB",
-   "value": 0.0,
-   "display": "+0 bp",
-   "asof": "2026-12-10",
+   "value": 5.0,
+   "display": "+5 bp",
+   "asof": "2026-12-15",
    "source": "FRED SOFR, IORB",
    "note": ">= +5bp = funding stress (test I13)"
   },
@@ -280,47 +280,47 @@
    "label": "Standing repo facility use",
    "value": 0.001,
    "display": "$0.001bn",
-   "asof": "2026-12-11",
+   "asof": "2026-12-16",
    "source": "FRED RPONTSYD",
    "note": ""
   },
   {
    "label": "TGA (daily)",
-   "value": 806.0,
-   "display": "806 $bn \u00b7 4w -128",
-   "asof": "2026-12-10",
+   "value": 936.0,
+   "display": "936 $bn \u00b7 4w +14",
+   "asof": "2026-12-15",
    "source": "US Treasury Daily Statement (fiscaldata), opening balance",
    "note": ""
   },
   {
    "label": "US 2y yield",
-   "value": 4.78,
-   "display": "4.78% \u00b7 13w +0.22",
-   "asof": "2026-12-10",
+   "value": 4.67,
+   "display": "4.67% \u00b7 13w +0.00",
+   "asof": "2026-12-15",
    "source": "FRED DGS2",
    "note": ""
   },
   {
    "label": "5y breakeven inflation",
-   "value": 2.09,
-   "display": "2.09% \u00b7 13w -0.31",
-   "asof": "2026-12-11",
+   "value": 2.07,
+   "display": "2.07% \u00b7 13w -0.28",
+   "asof": "2026-12-16",
    "source": "FRED T5YIE",
    "note": ""
   },
   {
    "label": "Chicago Fed NFCI",
-   "value": -0.422,
-   "display": "-0.422 \u00b7 13w +0.116",
-   "asof": "2026-12-04",
+   "value": -0.433,
+   "display": "-0.433 \u00b7 13w +0.098",
+   "asof": "2026-12-11",
    "source": "FRED NFCI",
    "note": "negative = looser than average"
   },
   {
    "label": "Broad trade-weighted dollar (DTWEXBGS)",
-   "value": 124.59,
-   "display": "124.59 \u00b7 13w +5.5%",
-   "asof": "2026-12-04",
+   "value": 125.16,
+   "display": "125.16 \u00b7 13w +5.9%",
+   "asof": "2026-12-11",
    "source": "FRED DTWEXBGS",
    "note": "replaces DXY"
   },
@@ -334,43 +334,43 @@
   },
   {
    "label": "VIX",
-   "value": 26.23,
-   "display": "26.23",
-   "asof": "2026-12-10",
+   "value": 25.4,
+   "display": "25.40",
+   "asof": "2026-12-15",
    "source": "FRED VIXCLS",
    "note": ""
   },
   {
    "label": "US HY OAS",
-   "value": 3.76,
-   "display": "3.76",
-   "asof": "2026-12-10",
+   "value": 3.91,
+   "display": "3.91",
+   "asof": "2026-12-15",
    "source": "FRED BAMLH0A0HYM2",
    "note": ""
   },
   {
    "label": "Stablecoin net issuance",
-   "value": -18.5,
-   "display": "30d -5.1 $bn \u00b7 90d -18.5 $bn (supply 283 $bn)",
-   "asof": "2026-12-14",
+   "value": -18.9,
+   "display": "30d -5.3 $bn \u00b7 90d -18.9 $bn (supply 282 $bn)",
+   "asof": "2026-12-17",
    "source": "DefiLlama stablecoincharts/all",
    "note": ""
   },
   {
    "label": "Miner revenue / production cost",
-   "value": 0.59,
-   "display": "0.59\u00d7 (rev $25.0m/d vs est. cost $42.1m/d)",
-   "asof": "2026-12-13",
+   "value": 0.54,
+   "display": "0.54\u00d7 (rev $19.1m/d vs est. cost $35.1m/d)",
+   "asof": "2026-12-16",
    "source": "checkonchain mining/revenuevscost",
    "note": "< 1 = miners under water (test I8)"
   },
   {
    "label": "Spot ETF flows (with basis/CFTC context)",
    "value": null,
-   "display": "latest week (to 2026-12-11) 571M; record -2,619M (week to 2025-02-28)",
-   "asof": "2026-12-11",
+   "display": "latest week (to 2026-12-18) -288M; record -2,619M (week to 2025-02-28)",
+   "asof": "2026-12-15",
    "source": "Farside BTC ETF flows (US$M)",
-   "note": "read with CME basis 4.0% ann. and CFTC lev funds net -2,688 \u2014 Glassnode est. ~40% of recent outflows were basis-trade unwinds (quoted, not verified)"
+   "note": "read with CME basis 4.0% ann. and CFTC lev funds net -2,689 \u2014 Glassnode est. ~40% of recent outflows were basis-trade unwinds (quoted, not verified)"
   },
   {
    "label": "MSTR mNAV (quoted, method-dependent)",
@@ -384,53 +384,53 @@
  "unlocks_30d": [
   {
    "symbol": "STABLE",
-   "unlock30d_usd": 28880671.966667,
-   "pct_mcap": 12.65172967743315
+   "unlock30d_usd": 26003605.388889,
+   "pct_mcap": 12.653436968951265
   },
   {
    "symbol": "TRUMP",
-   "unlock30d_usd": 19781678.193518,
-   "pct_mcap": 8.3691667358402
+   "unlock30d_usd": 20556756.229944,
+   "pct_mcap": 8.117167379265487
   },
   {
    "symbol": "KAITO",
-   "unlock30d_usd": 1956125.276539,
-   "pct_mcap": 7.290204146736554
+   "unlock30d_usd": 1813569.088667,
+   "pct_mcap": 7.289809815295372
   },
   {
    "symbol": "PROS",
-   "unlock30d_usd": 6725838.66778,
-   "pct_mcap": 7.132506012914665
+   "unlock30d_usd": 6292431.474429,
+   "pct_mcap": 7.134291284913258
   },
   {
    "symbol": "SOSO",
-   "unlock30d_usd": 5717579.319669,
-   "pct_mcap": 5.617246982341271
+   "unlock30d_usd": 5551054.117033,
+   "pct_mcap": 5.604067178070996
   },
   {
    "symbol": "FF",
-   "unlock30d_usd": 7997197.485028,
-   "pct_mcap": 5.4156867596007014
-  },
-  {
-   "symbol": "BARD",
-   "unlock30d_usd": 1719419.821387,
-   "pct_mcap": 5.361515179635752
+   "unlock30d_usd": 7451320.229806,
+   "pct_mcap": 5.415159295152925
   },
   {
    "symbol": "RESOLV",
-   "unlock30d_usd": 259857.792004,
-   "pct_mcap": 5.021803336088482
+   "unlock30d_usd": 262181.910978,
+   "pct_mcap": 5.3957847373687295
+  },
+  {
+   "symbol": "BARD",
+   "unlock30d_usd": 1493692.639645,
+   "pct_mcap": 5.359241327051134
   },
   {
    "symbol": "XPL",
-   "unlock30d_usd": 5988212.792778,
-   "pct_mcap": 4.561426018046606
+   "unlock30d_usd": 5374022.406111,
+   "pct_mcap": 4.565668276041401
   },
   {
    "symbol": "ATH",
-   "unlock30d_usd": 2117252.339032,
-   "pct_mcap": 4.053161115224361
+   "unlock30d_usd": 2082178.595056,
+   "pct_mcap": 4.052918636179435
   }
  ],
  "claims": [
@@ -470,10 +470,10 @@
  "caveat": "Research, not financial advice. LOW confidence: 3 bear lows + 1 stress case is a tiny sample.",
  "page_summary": {
   "headline": "BTC is in capitulation, down 66% from the 6 Oct 2025 top (about 124,824). The lowest close so far this cycle is 42,835 on 5 Dec 2026. The v1.0 stage read is Stage 1: Capitulation. That is a read of where things stand, not a confirmed bottom.",
-  "statuses": "Capitulation is ON (since 20 Nov 2025). MVRV is 0.937, in the cheapest 10.6% of its history \u2014 the strongest cheap-zone flag on this page, not a timing signal. The 20-week average reclaim is not confirmed: the last weekly close (46,335 on 6 Dec 2026) sits 36% below the 20-week average, and the price would need to rise about 50% to reach it (71,714). Confirmation needs two weekly closes above that average, with the average itself rising week over week. Alt rotation is broad (55% of the 40 alts are beating BTC over 90 days). The price-family vote is ON: weekly close is under the 200-week average, Mayer is 0.68, and 12% above 50d MA.",
+  "statuses": "Capitulation is ON (since 20 Nov 2025). MVRV is 0.874, in the cheapest 7.6% of its history \u2014 the strongest cheap-zone flag on this page, not a timing signal. The 20-week average reclaim is not confirmed: the last weekly close (47,662 on 13 Dec 2026) sits 34% below the 20-week average, and the price would need to rise about 61% to reach it (70,739). Confirmation needs two weekly closes above that average, with the average itself rising week over week. Alt rotation is broad (55% of the 40 alts are beating BTC over 90 days). The price-family vote is ON: weekly close is under the 200-week average, Mayer is 0.63, and 12% above 50d MA.",
   "would_change": "The 20-week reclaim turns confirmed after two weekly closes above the average and a rising average. A new closing low resets that clock. Capitulation stays on for 180 days after the last capitulation day. Alt rotation turns broad if at least 50% of the 40 alts beat BTC over 90 days, the equal-weight ALT/BTC index is above its 50-day average, and at least 40% still beat BTC after dropping the top 3. The price-family vote turns off if fewer than two of its three checks stay lit. MVRV leaves the cheap zone if it rises above the 10th percentile of its history.",
   "confidence": "LOW confidence: only three prior bear lows were tested. Research, not financial advice.",
-  "generated": "2026-12-14 04:49 UK",
-  "asof": "2026-12-13"
+  "generated": "2026-12-17 02:28 UK",
+  "asof": "2026-12-16"
  }
 }
