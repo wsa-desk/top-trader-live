@@ -112,6 +112,46 @@
         <div class="cw-grid"><div><small>Size</small>${qty(p.size)} ${esc(sym(p.coin))}</div><div><small>Entry</small>${px(p.entry)}</div><div><small>Mark</small>${px(p.mark)}</div><div><small>Margin</small>${usd(p.margin)} <em>${p.lev_type === "isolated" ? "isolated" : "cross"}</em></div><div><small>Liquidation</small>${p.liq ? px(p.liq) : "–"}</div><div><small>Funding paid</small><span class="${cls(-p.funding)}">${sg(-p.funding)}</span></div><div><small>Opened</small>${esc(p.opened_uk ? p.opened_uk + " UK" : "over 30d ago")}</div><div><small>Held for</small>${p.opened_t ? dur(p.opened_t) : "over 30 days"}</div></div>
         <div class="cw-sech">Last 3 actions</div><div class="cw-acts">${(p.actions || []).length ? p.actions.map((a) => actRow({ ...a, coin: p.coin }, false)).join("") : '<div class="cw-act none">No fills in recent history: this position was opened before the 30-day window.</div>'}</div></div></div>`;
   }
+  /* GB-412 (17 Dec 2026): per-wallet risk & consistency. Data = core_wallets.json wallet.risk (build_core_wallets.py + leaderboard/risk_metrics.py). */
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monLab = (k) => { const m = /^(\d{4})-(\d{2})$/.exec(k || ""); return m ? MON[+m[2] - 1] + " " + m[1] : esc(k); };
+  function ddKpi(w) {
+    const dd = (w.risk || {}).dd;
+    return `<div title="Worst peak-to-trough fall over the last 12 months, from Hyperliquid's PnL history (deposits and withdrawals excluded)"><span class="ds-label">Max drawdown · 1Y</span><b>${dd == null ? "—" : "−" + dd.toFixed(1) + "%"}</b><small class="mut">${dd == null ? "history too short" : "worst peak to trough"}</small></div>`;
+  }
+  function moStrip(mo) {
+    if (!mo || !(mo.m || []).length) return `<div class="cw-rv mut">—</div><small class="mut">history too short</small>`;
+    const mx = Math.max(1, ...mo.m.map((x) => Math.abs(x[1] || 0)));
+    const bars = mo.m.map(([k, v]) => {
+      const t = monLab(k) + (k === mo.partial ? " (so far)" : "") + ": " + (v == null ? "no activity" : sg(v));
+      if (v == null) return `<b title="${t}"><i class="z"></i></b>`;
+      const h = Math.max(2, Math.round(14 * Math.abs(v) / mx));
+      return `<b title="${t}"><i class="${v > 0 ? "u" : "d"}" style="height:${h}px"></i></b>`;
+    }).join("");
+    const a = mo.active || 0, g = mo.green || 0;
+    return `<div class="cw-mo" role="img" aria-label="${g} of ${a} active months green">${bars}</div><small class="mut">${a ? `<span class="${g / a >= 0.5 ? "up" : "dn"}">${g} of ${a}</span> active months green` : "no active months"} · ${monLab(mo.m[0][0]).split(" ")[0]}–${monLab(mo.m[mo.m.length - 1][0]).split(" ")[0]}</small>`;
+  }
+  function coinTags(c) {
+    if (!c || !c.fills || !(c.often || []).length) return `<div class="cw-rv mut">No fills in the last 30 days</div>`;
+    const tag = (coin, pnl) => `<i class="cw-tag">${esc(sym(coin))}${pnl == null ? "" : ` <em class="${cls(pnl)}">${sg(pnl)}</em>`}</i>`;
+    const often = c.often.map((x) => tag(x.coin, x.pnl)).join("");
+    const bw = (c.best ? `<span class="cw-k">Best</span>${tag(c.best.coin, c.best.pnl)}` : "") + (c.worst ? `<span class="cw-k">Worst</span>${tag(c.worst.coin, c.worst.pnl)}` : "");
+    return `<div class="cw-tags"><span class="cw-k">Often</span>${often}</div>${bw ? `<div class="cw-tags">${bw}</div>` : ""}`;
+  }
+  function bookLine(b) {
+    if (!b || b.lev == null) return "—";
+    if (!b.top) return "Flat · 0.0× account";
+    return `${esc(sym(b.top))} ${Math.round(b.share)}% of book · ${b.lev.toFixed(1)}× account`;
+  }
+  function riskRow(w) {
+    const r = w.risk || {}, c = r.coins || {};
+    const since = c.since ? new Date(c.since).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+    const cl = c.win === "recent" ? "Coins · latest fills" + (since ? " since " + since : "") : "Coins · 30D";
+    return `<div class="ds-kpis cw-risk">
+      <div><span class="ds-label">Green months · 12M</span>${moStrip(r.mo)}</div>
+      <div><span class="ds-label">${esc(cl)}</span>${coinTags(c)}</div>
+      <div title="Largest coin's share of total open notional · total open notional ÷ account value"><span class="ds-label">Book</span><div class="cw-rv">${bookLine(r.book)}</div><small class="mut">${r.book && r.book.top ? (r.book.n > 1 ? r.book.n + " coins open" : "single coin") : "no open positions"}</small></div></div>`;
+  }
   function profile(d, addr) {
     const ranked = d.wallets.slice().sort((a, b) => (pnlOf(b, S.tf) ?? -1e12) - (pnlOf(a, S.tf) ?? -1e12));
     const w = ranked.find((x) => x.addr === addr); if (!w) return `<p class="loading">Wallet not found. <a href="#/">Back to core wallets</a></p>`;
@@ -128,7 +168,8 @@
         <div class="ds-chips">${(w.links || []).map((l) => `<a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(l.k)}</a>`).join("")}</div>
         <div class="cw-hero-top"><div><span class="ds-label">${lab} PnL</span><div class="cw-big ${cls(p)}">${p == null ? "–" : sg(p)}</div><span class="cw-ret ${cls(r)}">${pc(r)} <small class="mut">on starting balance</small></span></div>${tfBtns()}</div>
         ${bigChart(w, S.tf)}
-        <div class="ds-kpis five"><div><span class="ds-label">Account value</span><b>${usd(w.account_value)}</b></div><div><span class="ds-label">30D win rate</span><b>${st.win_rate == null ? "–" : st.win_rate + "%"}</b><small class="mut">${st.closes ? st.wins + " of " + st.closes + " closes" : "no closes"}</small></div><div><span class="ds-label">30D realised</span><b class="${cls(st.realized)}">${st.realized == null ? "–" : sg(st.realized)}</b><small class="mut">after fees ${st.net == null ? "–" : sg(st.net)}</small></div><div><span class="ds-label">Open notional</span><b>${usd(w.total_notional)}</b><small class="mut">${usd(w.net_long)} long · ${usd(w.net_short)} short</small></div><div><span class="ds-label">Unrealised</span><b class="${cls(w.total_upnl)}">${sg(w.total_upnl)}</b><small class="mut">${pos.length} open</small></div></div>
+        <div class="ds-kpis five six"><div><span class="ds-label">Account value</span><b>${usd(w.account_value)}</b></div>${ddKpi(w)}<div><span class="ds-label">30D win rate</span><b>${st.win_rate == null ? "–" : st.win_rate + "%"}</b><small class="mut">${st.closes ? st.wins + " of " + st.closes + " closes" : "no closes"}</small></div><div><span class="ds-label">30D realised</span><b class="${cls(st.realized)}">${st.realized == null ? "–" : sg(st.realized)}</b><small class="mut">after fees ${st.net == null ? "–" : sg(st.net)}</small></div><div><span class="ds-label">Open notional</span><b>${usd(w.total_notional)}</b><small class="mut">${usd(w.net_long)} long · ${usd(w.net_short)} short</small></div><div><span class="ds-label">Unrealised</span><b class="${cls(w.total_upnl)}">${sg(w.total_upnl)}</b><small class="mut">${pos.length} open</small></div></div>
+        ${riskRow(w)}
         <div class="cw-meta">${fresh(d)}</div></section>
       <section class="ds-card enter enter-2"><div class="ds-tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join("")}</div>${body}</section>`;
   }

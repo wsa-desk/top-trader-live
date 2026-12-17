@@ -98,7 +98,7 @@
     const hay = (r) => (r.name + " " + ((r.h && (r.h.fomo || "") + " " + (r.h.x || "")) || "") + " " + (r.lbl || "")).toLowerCase();
     let list = now.map((r, i) => [r, i]).filter(([r, i]) => (q ? (hay(r).includes(q) || r.addr.includes(q)) : (sorted || i >= 3)));
     if (sorted) {
-      const key = { name: (r) => r.name.toLowerCase(), pnl: (r) => v(r, tf, by), av: (r) => r.av, wr: wrPct, pos: posSz }[S.sort];
+      const key = { name: (r) => r.name.toLowerCase(), pnl: (r) => v(r, tf, by), av: (r) => r.av, wr: wrPct, pos: posSz, dd: (r) => r.dd }[S.sort];
       list.sort(([a], [b]) => { const x = key(a), y = key(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
         return (typeof x === "string" ? x.localeCompare(y) : x - y) * S.dir; });
     }
@@ -108,18 +108,19 @@
       <span class="lb-bd">${badge(r)}</span>
       <span class="lb-pnl"><b class="${cls(v(r, tf, by))}">${big(r)}</b><small class="${subc(r)}">${sub(r)}</small>${asOf(r, tf)}</span>
       <span class="lb-spc">${spark((r.spark || {})[tf], 120, 32)}</span>
-      <span class="lb-pl">${pills(r)}</span>
+      <span class="lb-pl">${pills(r)}${r.dd != null ? `<span class="lb-pill lb-ddm" title="Max drawdown, last 12 months">DD −${r.dd.toFixed(0)}%</span>` : ""}</span>
+      <span class="lb-ddc" title="Worst peak-to-trough fall over the last 12 months, from Hyperliquid's PnL history (deposits and withdrawals excluded)">${r.dd == null ? '<small class="mut">—</small>' : "−" + r.dd.toFixed(1) + "%"}</span>
       <span class="lb-posc">${posTxt(r) ? `<b>${esc(posTxt(r))}</b>` : `<small class="mut" title="Live positions are read for the graded wallets only">not read</small>`}</span>
       <span class="lb-avc">${usd(r.av, 1)}</span>${posTxt(r) ? `<span class="lb-posm">${esc(posTxt(r))}</span>` : ""}</a>`).join("");
     const sb = (k, label, cl) => `<span class="${cl || ""}"><button type="button" class="lb-sort" data-sort="${k}" aria-label="Sort by ${esc(label)}"${S.sort === k ? ` aria-sort="${S.dir > 0 ? "ascending" : "descending"}"` : ""}>${label}${S.sort === k ? (S.dir > 0 ? " ▲" : " ▼") : ""}</button></span>`;
-    const head = `<div class="lb-hd">${sb("rank", "Rank")}${sb("name", "Trader")}<span></span>${sb("pnl", tf + " " + (by ? "ROI" : "PnL"))}<span>Trend · ${tf}</span>${sb("wr", "Stats")}${sb("pos", "Top position")}${sb("av", "Account value", "r")}</div>`;
+    const head = `<div class="lb-hd">${sb("rank", "Rank")}${sb("name", "Trader")}<span></span>${sb("pnl", tf + " " + (by ? "ROI" : "PnL"))}<span>Trend · ${tf}</span>${sb("wr", "Stats")}${sb("dd", "Max DD")}${sb("pos", "Top position")}${sb("av", "Account value", "r")}</div>`;
     $("#lbMount").innerHTML = `${tiles}<div class="lb-bar"><div class="lb-upd"><span class="ds-live${Date.now() - d.at > 3 * 3600e3 ? " stale" : ""}"><i></i>Updated ${esc(ukt(d.at))} UK</span><span class="lb-k">${d.n} traders · numbers for ${d.coverage ? d.coverage[tf] : "?"}/${d.n} in ${tf}</span></div>${ctl}</div>
       ${pod}<section class="lb-list">${head}${rows || `<div class="lb-none">No wallet matches “${esc(S.q)}”.</div>`}</section>`;
-    $("#lbFoot").textContent = (d.excluded && d.excluded.n ? "Individual traders only: " + d.excluded.n + " vault, market-maker and non-trading accounts are left out. " : "Individual traders only: vaults, HLP and market makers are left out. ") + "24h and 30d are Hyperliquid's own day and month PnL; 90d and 1y are read off the all-time PnL history (coarse points, so approximate). “since” = the account's history starts inside the window, so the figure is its whole PnL. % = PnL over account value at the start of the window, so deposits and withdrawals can distort it. Rank arrows compare with the ranking before the last 24h of PnL. WR = winning closes over the closes we fetched; green mo. = share of active months that ended green. Each figure carries its own as-of time; rows older than 12h say so. Core wallets open their Core profile; others open the Hyperliquid explorer. Information only, not financial advice.";
+    $("#lbFoot").textContent = (d.excluded && d.excluded.n ? "Individual traders only: " + d.excluded.n + " vault, market-maker and non-trading accounts are left out. " : "Individual traders only: vaults, HLP and market makers are left out. ") + "24h and 30d are Hyperliquid's own day and month PnL; 90d and 1y are read off the all-time PnL history (coarse points, so approximate). “since” = the account's history starts inside the window, so the figure is its whole PnL. % = PnL over account value at the start of the window, so deposits and withdrawals can distort it. Rank arrows compare with the ranking before the last 24h of PnL. WR = winning closes over the closes we fetched; green mo. = share of active months that ended green. Max DD = worst peak-to-trough fall over the last 12 months, chained from Hyperliquid's PnL history so deposits and withdrawals do not count (weekly points, so dips inside a week can be deeper). Each figure carries its own as-of time; rows older than 12h say so. Core wallets open their Core profile; others open the Hyperliquid explorer. Information only, not financial advice.";
   }
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-tf]"); if (t) { S.tf = t.dataset.tf; save(); render(); return; }
-    const so = e.target.closest("[data-sort]"); if (so) { const k = so.dataset.sort; if (k === "rank") { S.sort = "rank"; S.dir = 1; } else if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === "name" ? 1 : -1; } render(); return; }
+    const so = e.target.closest("[data-sort]"); if (so) { const k = so.dataset.sort; if (k === "rank") { S.sort = "rank"; S.dir = 1; } else if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === "name" || k === "dd" ? 1 : -1; } render(); return; }
     const b = e.target.closest("[data-by]"); if (b) { S.by = +b.dataset.by; save(); render(); return; }
     if (e.target.closest("[data-retry]")) { skeleton(); load(); }
   });

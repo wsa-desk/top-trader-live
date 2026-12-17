@@ -1,0 +1,33 @@
+/* GB-412 (17 Dec 2026): per-wallet risk & consistency (Max DD, monthly strip, coins, book) + leaderboard Max DD column.
+   Uses the shared --ds-* tokens only, so dark and light themes both follow wsa-light-*.css. */
+.ds-kpis.five.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ds-kpis.cw-risk{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);margin-top:8px}
+.cw-risk .cw-rv{font:600 15px/1.35 var(--ds-mono);color:var(--ds-hi);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-risk .cw-rv.mut{color:var(--ds-muted);font-weight:500}
+.cw-mo{display:flex;gap:4px;height:32px;align-items:stretch;margin:4px 0 2px}
+.cw-mo b{position:relative;flex:0 0 auto;width:10px}
+.cw-mo b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ds-line-2);opacity:.6}
+.cw-mo i{position:absolute;left:0;right:0;border-radius:2px;z-index:1}
+.cw-mo i.u{bottom:50%;background:var(--ds-up)}
+.cw-mo i.d{top:50%;background:var(--ds-down)}
+.cw-mo i.z{top:calc(50% - 1px);height:2px;background:var(--ds-muted);opacity:.45}
+.cw-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:5px}
+.cw-tags .cw-k{font:500 11px/1.4 var(--ds-font);color:var(--ds-muted);margin-right:1px}
+.cw-tags .cw-k:not(:first-child){margin-left:6px}
+.cw-tag{font:600 12px/1.4 var(--ds-mono);font-style:normal;color:var(--ds-text);background:var(--ds-surface-3);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.cw-tag em{font-style:normal;font-weight:500}
+.cw-tag em.up{color:var(--ds-up)}.cw-tag em.dn{color:var(--ds-down)}
+/* leaderboard: Max DD column after Stats */
+.lb-ddc{font:500 13px/1.4 var(--ds-mono);color:var(--ds-text);white-space:nowrap}
+.lb-ddc .mut{color:var(--ds-muted)}
+.lb-ddm{display:none}
+.lb-hd,.lb-r{grid-template-columns:56px minmax(170px,1.4fr) 84px 120px 110px 120px 72px minmax(130px,1fr) 90px}
+@media (max-width:1360px){.lb-hd,.lb-r{grid-template-columns:52px minmax(150px,1.3fr) 108px 100px 110px 66px minmax(120px,1fr) 84px}}
+@media (max-width:1180px){.lb-hd,.lb-r{grid-template-columns:56px minmax(160px,1.6fr) 130px 120px minmax(120px,1fr) 70px 100px}
+  .lb-hd span:nth-child(7){display:block}.lb-hd span:nth-child(8){display:none}}
+@media (max-width:1100px){.ds-kpis.five.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.lb-ddc{display:none}.lb-ddm{display:inline-flex}
+  .ds-kpis.cw-risk{grid-template-columns:1fr 1fr}.ds-kpis.cw-risk>div:nth-child(2){grid-column:1/-1;order:3}}
+@media (max-width:700px){.ds-kpis.five.six{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-kpis.five.six>div:last-child{grid-column:auto}
+  .ds-kpis.cw-risk{grid-template-columns:1fr}.ds-kpis.cw-risk>div:nth-child(2){order:0}}
+@media (max-width:520px){.lb-pl .lb-ddm{display:inline-flex}}
