@@ -1,6 +1,6 @@
 {
  "version": "flows-live-1",
- "generated": "2026-12-20 06:25 UK",
+ "generated": "2026-12-21 06:14 UK",
  "label": "Context, not a signal",
  "tiles": [
   "etf",
@@ -475,17 +475,12 @@
   "source": {
    "name": "Farside Investors (public page)",
    "url": "https://farside.co.uk/bitcoin-etf-flow-all-data/",
-   "fetched": "2026-12-20T06:25:56+00:00",
+   "fetched": "2026-12-21T06:14:51+00:00",
    "note": "Published after the US close; the latest row is the last full trading day. SoSoValue blocks automated reads (Cloudflare), so it is not used. Glassnode's free ETF series disagrees with Farside on several days, so Farside is primary."
   }
  },
  "oldcoin": {
   "days": [
-   {
-    "date": "2026-12-06",
-    "old8": 10259.0,
-    "old15": 4319.0
-   },
    {
     "date": "2026-12-07",
     "old8": 5430.0,
@@ -550,14 +545,19 @@
     "date": "2026-12-19",
     "old8": 282.0,
     "old15": 0.0
+   },
+   {
+    "date": "2026-12-20",
+    "old8": 432.0,
+    "old15": 3.0
    }
   ],
   "today_partial": {
-   "date": "2026-12-20",
-   "old8": 245.0
+   "date": "2026-12-21",
+   "old8": 411.0
   },
-  "pct_rank_last": 88.0,
-  "last_complete": "2026-12-19",
+  "pct_rank_last": 92.0,
+  "last_complete": "2026-12-20",
   "days_ge1000_since_2019": 100,
   "events": [
    {
@@ -682,7 +682,7 @@
   "source": {
    "name": "checkonchain public 'Revived Supply' chart (daily, by age band), inverted from its 15-day smoothing; Kairos posts for labels",
    "url": "https://charts.checkonchain.com/btconchain/supply/revived_supply_0_supply/revived_supply_0_supply_light.html",
-   "fetched": "2026-12-20T06:25:57+00:00",
+   "fetched": "2026-12-21T06:14:53+00:00",
    "note": "Amounts are automated and cross-checked against Kairos' reported moves; checkonchain gives no destination, so 'custody move' vs 'exchange route' labels exist only where Kairos posted one. Glassnode's free tier shows only the last 30 days of revived supply, via MCP (snapshot below)."
   },
   "labels_note": "Where a move is labelled 'custody move' or 'exchange route', that reading is Kairos Research's, not ours."
