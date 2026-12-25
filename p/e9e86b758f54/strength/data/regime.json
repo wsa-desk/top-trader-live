@@ -1,7 +1,7 @@
 {
  "bottom": {
   "status": "APPROVED by Renny 08:16 UK 5 Dec 2026",
-  "asof": "2026-12-23",
+  "asof": "2026-12-24",
   "stage": "Stage 1: Capitulation",
   "capitulation": {
    "lit": 7,
@@ -11,10 +11,10 @@
    "signals": {
     "mvrv": {
      "label": "MVRV < 1 or STH-MVRV < 0.8",
-     "value": "MVRV 0.900, STH-MVRV 0.768",
+     "value": "MVRV 0.919, STH-MVRV 0.787",
      "lit": true,
      "source": "bitcoin-data.com (free, 7-day delayed)",
-     "asof": "2026-12-17",
+     "asof": "2026-12-18",
      "note": ""
     },
     "w200": {
@@ -27,58 +27,58 @@
     },
     "mayer": {
      "label": "Mayer multiple < 0.8",
-     "value": 0.686,
+     "value": 0.688,
      "lit": true,
      "source": "Binance daily close / 200d SMA",
-     "asof": "2026-12-23",
+     "asof": "2026-12-24",
      "note": ""
     },
     "puell": {
      "label": "Puell < 0.5 or hash-ribbon capitulation (30d MA hash < 60d MA)",
-     "value": "Puell 0.55; hash ribbon capitulation",
+     "value": "Puell 0.51; hash ribbon capitulation",
      "lit": true,
      "source": "bitcoin-data.com Puell (delayed) / blockchain.info hash rate",
-     "asof": "2026-12-23",
+     "asof": "2026-12-24",
      "note": ""
     },
     "fng": {
      "label": "Fear & Greed <= 15 on >= 10 of last 20 days",
-     "value": "today 13; 20/20 days <= 15",
+     "value": "today 15; 20/20 days <= 15",
      "lit": true,
      "source": "alternative.me",
-     "asof": "2026-12-24",
+     "asof": "2026-12-25",
      "note": ""
     },
     "funding": {
      "label": "7-day mean BTC funding < 0",
-     "value": "0.0057% per 8h",
+     "value": "0.0061% per 8h",
      "lit": false,
      "source": "Binance USDT-M BTCUSDT funding",
-     "asof": "2026-12-24",
+     "asof": "2026-12-25",
      "note": ""
     },
     "oi": {
      "label": "Open interest >= 40% below peak (USD)",
-     "value": "-63.1% vs peak 2025-10-03 (Bybit only, 2020-08-05 on)",
+     "value": "-61.9% vs peak 2025-10-03 (Bybit only, 2020-08-05 on)",
      "lit": true,
      "source": "Bybit BTCUSDT OI daily (single-venue proxy; aggregate OI not free)",
-     "asof": "2026-12-24",
+     "asof": "2026-12-25",
      "note": ""
     },
     "etf": {
      "label": "Record spot-ETF weekly outflow",
-     "value": "latest week (to 2026-12-25) -338M; record -2,619M (week to 2025-02-28)",
+     "value": "latest week (to 2026-12-25) -269M; record -2,619M (week to 2025-02-28)",
      "lit": false,
      "source": "Farside BTC ETF flows (US$M)",
-     "asof": "2026-12-23",
+     "asof": "2026-12-24",
      "note": ""
     },
     "breadth": {
      "label": "< 10% of top-100 above their 50d MA",
-     "value": "17% above 50d MA",
+     "value": "20% above 50d MA",
      "lit": true,
      "source": "CMC daily closes, today's top-100 universe (survivorship note)",
-     "asof": "2026-12-23",
+     "asof": "2026-12-24",
      "note": ""
     }
    }
@@ -86,7 +86,7 @@
   "base": {
    "cycle_low_close": 43078.71,
    "cycle_low_date": "2026-12-05",
-   "weeks_since_low": 2.6,
+   "weeks_since_low": 2.7,
    "improving": {
     "funding": true,
     "etf_flows": true,
@@ -105,10 +105,6 @@
    "met": false
   },
   "breadth_series": [
-   [
-    "2026-06-27",
-    0.121
-   ],
    [
     "2026-06-28",
     0.131
@@ -824,17 +820,21 @@
    [
     "2026-12-23",
     0.17
+   ],
+   [
+    "2026-12-24",
+    0.2
    ]
   ]
  },
  "macro": [
   {
    "label": "Net liquidity (Fed BS - TGA - RRP)",
-   "value": 5898.588,
+   "value": 5899.152999999999,
    "display": "5,899 $bn",
-   "asof": "2026-12-23",
-   "chg_4w": 68.88200000000052,
-   "chg_13w": 128.4290000000001,
+   "asof": "2026-12-24",
+   "chg_4w": 69.44700000000012,
+   "chg_13w": 129.16299999999956,
    "trend_13w": "rising",
    "source": "FRED WALCL, WTREGEN, RRPONTSYD",
    "note": "weekly Fed data; RRP daily",
@@ -1257,7 +1257,7 @@
     ],
     [
      "2026-12-27",
-     5898.588
+     5899.153
     ]
    ]
   },
@@ -1385,11 +1385,11 @@
   },
   {
    "label": "DXY",
-   "value": 106.3219985961914,
-   "display": "106.32",
+   "value": 106.06400299072266,
+   "display": "106.06",
    "asof": "2026-12-24",
-   "chg_4w": 2.6520004272460938,
-   "chg_13w": 5.0319976806640625,
+   "chg_4w": 2.3940048217773438,
+   "chg_13w": 4.7740020751953125,
    "trend_13w": "rising",
    "source": "Yahoo DX-Y.NYB",
    "note": "FRED DTWEXBGS broad dollar is the fallback",
@@ -1812,7 +1812,7 @@
     ],
     [
      "2026-12-27",
-     106.322
+     106.064
     ]
    ]
   },
@@ -2684,11 +2684,11 @@
   },
   {
    "label": "USDJPY (yen carry)",
-   "value": 161.8509979248047,
-   "display": "161.85",
-   "asof": "2026-12-24",
-   "chg_4w": 2.6360015869140625,
-   "chg_13w": 3.0399932861328125,
+   "value": 161.90899658203125,
+   "display": "161.91",
+   "asof": "2026-12-25",
+   "chg_4w": 2.62799072265625,
+   "chg_13w": 3.097991943359375,
    "trend_13w": "rising",
    "source": "Yahoo JPY=X",
    "note": "falling USDJPY = yen strengthening = carry unwind risk",
@@ -3111,20 +3111,20 @@
     ],
     [
      "2026-12-27",
-     161.851
+     161.909
     ]
    ]
   },
   {
    "label": "Nasdaq-100",
-   "value": 27865.04296875,
-   "display": "27,865",
-   "asof": "2026-12-23",
-   "chg_4w": 1818.142578125,
-   "chg_13w": -2605.24609375,
+   "value": 28003.51171875,
+   "display": "28,004",
+   "asof": "2026-12-24",
+   "chg_4w": 1956.611328125,
+   "chg_13w": -2475.34765625,
    "trend_13w": "falling",
    "source": "Yahoo ^NDX",
-   "note": "vs 50d MA +0.6%, vs 200d MA -1.5%",
+   "note": "vs 50d MA +1.3%, vs 200d MA -1.0%",
    "series": [
     [
      "2024-12-29",
@@ -3544,17 +3544,17 @@
     ],
     [
      "2026-12-27",
-     27865.043
+     28003.5117
     ]
    ]
   },
   {
    "label": "US high-yield credit spread (OAS)",
-   "value": 3.58,
-   "display": "3.58%",
-   "asof": "2026-12-22",
-   "chg_4w": -0.14000000000000012,
-   "chg_13w": 0.8999999999999999,
+   "value": 3.55,
+   "display": "3.55%",
+   "asof": "2026-12-23",
+   "chg_4w": -0.2200000000000002,
+   "chg_13w": 0.8199999999999998,
    "trend_13w": "rising",
    "source": "FRED BAMLH0A0HYM2",
    "note": "",
@@ -3977,17 +3977,17 @@
     ],
     [
      "2026-12-27",
-     3.58
+     3.55
     ]
    ]
   },
   {
    "label": "BTC dominance",
-   "value": 54.7673,
-   "display": "54.77%",
-   "asof": "2026-12-24",
-   "chg_4w": -3.8977000000000004,
-   "chg_13w": -4.404699999999998,
+   "value": 55.436,
+   "display": "55.44%",
+   "asof": "2026-12-25",
+   "chg_4w": -3.310200000000002,
+   "chg_13w": -3.4339999999999975,
    "trend_13w": "falling",
    "source": "CoinMarketCap global metrics",
    "note": "",
@@ -4410,18 +4410,18 @@
     ],
     [
      "2026-12-27",
-     54.7673
+     55.436
     ]
    ]
   },
   {
    "label": "ETH/BTC",
-   "value": 0.03242875679490309,
-   "display": "0.03243",
-   "asof": "2026-12-23",
-   "chg_4w": 0.004425784946601487,
-   "chg_13w": 0.0006132041254281809,
-   "trend_13w": "rising",
+   "value": 0.031715289010675884,
+   "display": "0.03172",
+   "asof": "2026-12-24",
+   "chg_4w": 0.0038162902490368605,
+   "chg_13w": -0.00013267703449504342,
+   "trend_13w": "falling",
    "source": "CMC daily closes",
    "note": "",
    "series": [
@@ -4843,24 +4843,24 @@
     ],
     [
      "2026-12-27",
-     0.0324
+     0.0317
     ]
    ]
   },
   {
    "label": "Cycle timing",
-   "value": 443,
-   "display": "443 days since the 6 Oct 2025 closing top",
+   "value": 444,
+   "display": "444 days since the 6 Oct 2025 closing top",
    "note": "2017-18: top 2017-12-16 -> low 2018-12-15 = 364 days; 2021-22: top 2021-11-08 -> low 2022-11-21 = 378 days (Binance daily closes). Analogue window for a low: 2026-10-05 to 2026-10-19",
    "source": "Binance BTCUSDT daily closes",
-   "asof": "2026-12-23"
+   "asof": "2026-12-24"
   },
   {
    "label": "MSTR mNAV",
    "value": null,
    "status": "pending",
    "display": "pending (needs BTC holdings + diluted shares; no reliable free feed)",
-   "note": "MSTR price 61.51 (2026-12-22), 13w -63%",
+   "note": "MSTR price 61.41 (2026-12-23), 13w -62%",
    "source": "Yahoo MSTR (price only)"
   },
   {
