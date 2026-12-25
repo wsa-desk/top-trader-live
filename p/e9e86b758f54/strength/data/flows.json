@@ -1,6 +1,6 @@
 {
  "version": "flows-live-1",
- "generated": "2026-12-25 02:08 UK",
+ "generated": "2026-12-25 19:53 UK",
  "label": "Context, not a signal",
  "tiles": [
   "etf",
@@ -11,16 +11,16 @@
    "key": "btc",
    "label": "BTC spot ETFs",
    "last_date": "2026-12-24",
-   "last_flow": 146.0,
+   "last_flow": 281.7,
    "q05": -539.8,
    "q10": -429.6,
    "extreme_last": false,
-   "sum7": -486.5,
+   "sum7": -350.8,
    "sum7_q05": -2288.2,
    "sum7_extreme": false,
-   "last_pct_rank_252": 73.0,
+   "last_pct_rank_252": 87.0,
    "streak_down_days": 0,
-   "sum30": -6160.8,
+   "sum30": -6025.1,
    "days": [
     {
      "date": "2026-12-09",
@@ -79,7 +79,7 @@
     },
     {
      "date": "2026-12-24",
-     "flow": 146.0,
+     "flow": 281.7,
      "extreme": false
     }
    ],
@@ -173,7 +173,7 @@
     -216.6,
     -77.3,
     19.8,
-    146.0
+    281.7
    ],
    "series60_dates": [
     "2026-10-01",
@@ -475,7 +475,7 @@
   "source": {
    "name": "Farside Investors (public page)",
    "url": "https://farside.co.uk/bitcoin-etf-flow-all-data/",
-   "fetched": "2026-12-25T02:08:09+00:00",
+   "fetched": "2026-12-25T19:53:17+00:00",
    "note": "Published after the US close; the latest row is the last full trading day. SoSoValue blocks automated reads (Cloudflare), so it is not used. Glassnode's free ETF series disagrees with Farside on several days, so Farside is primary."
   }
  },
@@ -548,15 +548,15 @@
    },
    {
     "date": "2026-12-24",
-    "old8": 232.0,
+    "old8": 212.0,
     "old15": 50.0
    }
   ],
   "today_partial": {
-   "date": "2026-12-24",
-   "old8": 232.0
+   "date": "2026-12-25",
+   "old8": 162.0
   },
-  "pct_rank_last": 85.0,
+  "pct_rank_last": 83.0,
   "last_complete": "2026-12-24",
   "days_ge1000_since_2019": 100,
   "events": [
@@ -682,7 +682,7 @@
   "source": {
    "name": "checkonchain public 'Revived Supply' chart (daily, by age band), inverted from its 15-day smoothing; Kairos posts for labels",
    "url": "https://charts.checkonchain.com/btconchain/supply/revived_supply_0_supply/revived_supply_0_supply_light.html",
-   "fetched": "2026-12-25T02:08:11+00:00",
+   "fetched": "2026-12-25T19:53:18+00:00",
    "note": "Amounts are automated and cross-checked against Kairos' reported moves; checkonchain gives no destination, so 'custody move' vs 'exchange route' labels exist only where Kairos posted one. Glassnode's free tier shows only the last 30 days of revived supply, via MCP (snapshot below)."
   },
   "labels_note": "Where a move is labelled 'custody move' or 'exchange route', that reading is Kairos Research's, not ours."

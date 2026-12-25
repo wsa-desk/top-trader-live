@@ -51,7 +51,7 @@
     },
     "funding": {
      "label": "7-day mean BTC funding < 0",
-     "value": "0.0061% per 8h",
+     "value": "0.0068% per 8h",
      "lit": false,
      "source": "Binance USDT-M BTCUSDT funding",
      "asof": "2026-12-25",
@@ -67,7 +67,7 @@
     },
     "etf": {
      "label": "Record spot-ETF weekly outflow",
-     "value": "latest week (to 2026-12-25) -269M; record -2,619M (week to 2025-02-28)",
+     "value": "latest week (to 2026-12-25) 8M; record -2,619M (week to 2025-02-28)",
      "lit": false,
      "source": "Farside BTC ETF flows (US$M)",
      "asof": "2026-12-24",
@@ -1385,11 +1385,11 @@
   },
   {
    "label": "DXY",
-   "value": 106.06400299072266,
+   "value": 106.05999755859375,
    "display": "106.06",
    "asof": "2026-12-24",
-   "chg_4w": 2.3940048217773438,
-   "chg_13w": 4.7740020751953125,
+   "chg_4w": 2.3899993896484375,
+   "chg_13w": 4.769996643066406,
    "trend_13w": "rising",
    "source": "Yahoo DX-Y.NYB",
    "note": "FRED DTWEXBGS broad dollar is the fallback",
@@ -1812,7 +1812,7 @@
     ],
     [
      "2026-12-27",
-     106.064
+     106.06
     ]
    ]
   },
@@ -2684,11 +2684,11 @@
   },
   {
    "label": "USDJPY (yen carry)",
-   "value": 161.90899658203125,
-   "display": "161.91",
+   "value": 161.8000030517578,
+   "display": "161.80",
    "asof": "2026-12-25",
-   "chg_4w": 2.62799072265625,
-   "chg_13w": 3.097991943359375,
+   "chg_4w": 2.5189971923828125,
+   "chg_13w": 2.9889984130859375,
    "trend_13w": "rising",
    "source": "Yahoo JPY=X",
    "note": "falling USDJPY = yen strengthening = carry unwind risk",
@@ -3111,17 +3111,17 @@
     ],
     [
      "2026-12-27",
-     161.909
+     161.8
     ]
    ]
   },
   {
    "label": "Nasdaq-100",
-   "value": 28003.51171875,
+   "value": 28003.509765625,
    "display": "28,004",
    "asof": "2026-12-24",
-   "chg_4w": 1956.611328125,
-   "chg_13w": -2475.34765625,
+   "chg_4w": 1956.609375,
+   "chg_13w": -2475.349609375,
    "trend_13w": "falling",
    "source": "Yahoo ^NDX",
    "note": "vs 50d MA +1.3%, vs 200d MA -1.0%",
@@ -3544,7 +3544,7 @@
     ],
     [
      "2026-12-27",
-     28003.5117
+     28003.5098
     ]
    ]
   },
@@ -4860,7 +4860,7 @@
    "value": null,
    "status": "pending",
    "display": "pending (needs BTC holdings + diluted shares; no reliable free feed)",
-   "note": "MSTR price 61.41 (2026-12-23), 13w -62%",
+   "note": "MSTR price 65.90 (2026-12-24), 13w -59%",
    "source": "Yahoo MSTR (price only)"
   },
   {
