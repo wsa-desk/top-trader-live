@@ -1,9 +1,9 @@
 {
- "asof_note": "Coin Metrics to 2026-12-24 close; latest point 2026-12-25 is checkonchain's (intraday, may revise)",
+ "asof_note": "Coin Metrics to 2026-12-25 close; latest point 2026-12-25 is checkonchain's (intraday, may revise)",
  "version": "v1.2-PREVIEW",
- "generated": "2026-12-25 19:53 UK",
+ "generated": "2026-12-26 02:42 UK",
  "asof": "2026-12-25",
- "btc_close": 49415.0,
+ "btc_close": 49891.0,
  "method": "METHOD_v1_2.md (frozen 2026-12-05 10:31 UK, sha256 27b03ddf\u2026)",
  "statuses": {
   "capitulation": {
@@ -19,13 +19,13 @@
     {
      "k": "C2",
      "label": "MVRV or STH-MVRV in bottom 10% of history",
-     "value": "MVRV 0.999 (pct 13.2%), STH-MVRV 0.866 (pct 19.5%)",
+     "value": "MVRV 1.009 (pct 13.6%), STH-MVRV 0.872 (pct 20.6%)",
      "lit": false
     },
     {
      "k": "C3",
      "label": "Supply in profit in bottom 10% of history",
-     "value": "53.7% in profit = 46.3% in loss (pct 13.3%)",
+     "value": "54.7% in profit = 45.3% in loss (pct 14.8%)",
      "lit": false
     }
    ],
@@ -42,37 +42,37 @@
    "last_weekly_close": 46324.0,
    "last_weekly_close_date": "2026-12-20",
    "sma20w_at_last_close": 70858.0,
-   "sma20w_now": 70085.0,
+   "sma20w_now": 70109.0,
    "confirmed": false,
    "two_closes_above": false,
    "sma_sloping_up": false,
    "sma_wow_pct": -1.19,
    "confirm_rule": "CONFIRMED only after 2 consecutive weekly closes above the 20W SMA (both after the drawdown low) AND the 20W SMA itself higher than the week before. Added after the backtest, so judged on new data only.",
    "dist_last_close_pct": -34.6,
-   "dist_price_to_sma_pct": 41.8,
+   "dist_price_to_sma_pct": 40.5,
    "rule": "Weekly close above the 20-week SMA after a drawdown low (drawdown from the cycle ATH of at least 50%). The low is the lowest daily close since the ATH, so a new low resets it."
   },
   "alt_rotation": {
    "status": "NONE",
-   "asof": "2026-12-24",
+   "asof": "2026-12-25",
    "universe_n": 40,
    "universe_note": "top-40 of the v1.0 main cohort by PIT rank (ex BTC/ETH/stables/exchange tokens); dead coins dropped after last trade",
-   "R1_30": 72.0,
-   "R1_90": 20.0,
-   "R2_vs_sma50_pct": 1.3,
-   "R2_above": true,
-   "R3_ex_top3": 70.0,
-   "ethbtc": 0.03172,
+   "R1_30": 70.0,
+   "R1_90": 18.0,
+   "R2_vs_sma50_pct": -0.1,
+   "R2_above": false,
+   "R3_ex_top3": 68.0,
+   "ethbtc": 0.03185,
    "ethbtc_above50": true,
-   "btc_dom": 55.4,
-   "btc_dom_ex_stables": 65.8,
+   "btc_dom": 55.6,
+   "btc_dom_ex_stables": 65.9,
    "btc_dom_note": "CMC dominance rescaled: BTC mcap / (total mcap - DefiLlama stablecoin supply)"
   }
  },
  "details": {
   "absorption": {
    "on": false,
-   "sopr7": 0.968,
+   "sopr7": 0.969,
    "streak_ge1": 0,
    "spike_date": "2026-12-21",
    "spike_close": 44962.0,
@@ -84,21 +84,21 @@
    "checks": [
     {
      "label": "Close > STH cost basis",
-     "value": "49,415 vs 57,074",
+     "value": "49,891 vs 57,074",
      "lit": false,
-     "gap_pct": 15.5
+     "gap_pct": 14.4
     },
     {
      "label": "Weekly close > bull-market support band (max 20W SMA, 21W EMA)",
      "value": "wk close 46,324 (2026-12-20) vs band 70,858",
      "lit": false,
-     "gap_pct": 43.4
+     "gap_pct": 42.0
     },
     {
      "label": "Close > 365D SMA",
-     "value": "49,415 vs 71,903",
+     "value": "49,891 vs 71,904",
      "lit": false,
-     "gap_pct": 45.5
+     "gap_pct": 44.1
     }
    ]
   }
@@ -154,7 +154,7 @@
    {
     "label": "Mayer < 0.8",
     "lit": true,
-    "value": "0.72"
+    "value": "0.73"
    },
    {
     "label": "Breadth: < 10% of top-100 above 50D MA",
@@ -167,55 +167,55 @@
   {
    "label": "STH cost basis",
    "value": 57074.0,
-   "pct_vs_price": 15.5
+   "pct_vs_price": 14.4
   },
   {
    "label": "True Market Mean",
-   "value": 68289.0,
-   "pct_vs_price": 38.2
+   "value": 68290.0,
+   "pct_vs_price": 36.9
   },
   {
    "label": "Cointime price",
-   "value": 60272.0,
-   "pct_vs_price": 22.0
+   "value": 60271.0,
+   "pct_vs_price": 20.8
   },
   {
    "label": "Realised price",
    "value": 49483.0,
-   "pct_vs_price": 0.1
+   "pct_vs_price": -0.8
   }
  ],
  "derivatives": {
   "venues": [
    {
     "venue": "Binance",
-    "oi_btc": 115828.0,
-    "funding_8h": 0.0001,
-    "funding_8h_pct": 0.01
+    "oi_btc": 115574.0,
+    "funding_8h": -6.98e-06,
+    "funding_8h_pct": -0.0007
    },
    {
     "venue": "Bybit",
-    "oi_btc": 71201.0,
-    "funding_8h": 1.36e-05,
-    "funding_8h_pct": 0.0014
+    "oi_btc": 68671.0,
+    "funding_8h": 5.994e-05,
+    "funding_8h_pct": 0.006
    },
    {
     "venue": "OKX",
-    "oi_btc": 34879.0,
-    "funding_8h": 3.21666777802e-05,
-    "funding_8h_pct": 0.0032
+    "oi_btc": 34799.0,
+    "funding_8h": 1.89377583706e-05,
+    "funding_8h_pct": 0.0019
    },
    {
     "venue": "Hyperliquid",
-    "oi_btc": 49771.0,
-    "funding_8h": 0.0001,
+    "oi_btc": 49181.0,
+    "funding_8h": 1.96008e-05,
     "note": "HL funds hourly; x8 to 8h",
-    "funding_8h_pct": 0.01
+    "funding_8h_pct": 0.002
    }
   ],
-  "oi_btc_total": 271679.0,
-  "oi_pct_of_supply": 1.35,
-  "funding_oiw_8h_pct": 0.0069,
+  "oi_btc_total": 268225.0,
+  "oi_pct_of_supply": 1.33,
+  "funding_oiw_8h_pct": 0.0018,
   "note": "BTC-margined/USDC books and CME not included; OI/mcap = OI in BTC / circulating supply (same ratio, price-free)",
   "cme_basis": {
    "asof": "2026-12-05 04:00:00",
@@ -234,10 +234,10 @@
   }
  },
  "vol": {
-  "dvol": 60.4,
-  "dvol_asof": "2026-12-25",
+  "dvol": 59.4,
+  "dvol_asof": "2026-12-26",
   "dvol_pct_365d": 93.0,
-  "skew_25d": 9.2,
+  "skew_25d": 7.7,
   "skew_expiry": "2027-01-29",
   "skew_note": "25d put IV minus 25d call IV, ~30d expiry, BS delta from Deribit mark IV (snapshot, no free history)"
  },
@@ -350,16 +350,16 @@
   },
   {
    "label": "Stablecoin net issuance",
-   "value": -22.1,
-   "display": "30d -2.1 $bn \u00b7 90d -22.1 $bn (supply 281 $bn)",
-   "asof": "2026-12-25",
+   "value": -22.0,
+   "display": "30d -1.7 $bn \u00b7 90d -22.0 $bn (supply 281 $bn)",
+   "asof": "2026-12-26",
    "source": "DefiLlama stablecoincharts/all",
    "note": ""
   },
   {
    "label": "Miner revenue / production cost",
-   "value": 0.61,
-   "display": "0.61\u00d7 (rev $19.7m/d vs est. cost $32.2m/d)",
+   "value": 0.62,
+   "display": "0.62\u00d7 (rev $19.6m/d vs est. cost $31.9m/d)",
    "asof": "2026-12-25",
    "source": "checkonchain mining/revenuevscost",
    "note": "< 1 = miners under water (test I8)"
@@ -470,10 +470,10 @@
  "caveat": "Research, not financial advice. LOW confidence: 3 bear lows + 1 stress case is a tiny sample.",
  "page_summary": {
   "headline": "BTC is in capitulation, down 66% from the 6 Oct 2025 top (about 124,824). The lowest close so far this cycle is 42,835 on 5 Dec 2026. The v1.0 stage read is Stage 1: Capitulation. That is a read of where things stand, not a confirmed bottom.",
-  "statuses": "Capitulation is ON (since 20 Nov 2025). MVRV is 0.999, in the cheapest 13.2% of its history \u2014 the strongest cheap-zone flag on this page, not a timing signal. The 20-week average reclaim is not confirmed: the last weekly close (46,324 on 20 Dec 2026) sits 35% below the 20-week average, and the price would need to rise about 42% to reach it (70,085). Confirmation needs two weekly closes above that average, with the average itself rising week over week. Alt rotation is none (20% of the 40 alts are beating BTC over 90 days). The price-family vote is ON: weekly close is under the 200-week average, Mayer is 0.72, and 20% above 50d MA.",
+  "statuses": "Capitulation is ON (since 20 Nov 2025). MVRV is 1.009, in the cheapest 13.6% of its history \u2014 the strongest cheap-zone flag on this page, not a timing signal. The 20-week average reclaim is not confirmed: the last weekly close (46,324 on 20 Dec 2026) sits 35% below the 20-week average, and the price would need to rise about 40% to reach it (70,109). Confirmation needs two weekly closes above that average, with the average itself rising week over week. Alt rotation is none (18% of the 40 alts are beating BTC over 90 days). The price-family vote is ON: weekly close is under the 200-week average, Mayer is 0.73, and 20% above 50d MA.",
   "would_change": "The 20-week reclaim turns confirmed after two weekly closes above the average and a rising average. A new closing low resets that clock. Capitulation stays on for 180 days after the last capitulation day. Alt rotation turns broad if at least 50% of the 40 alts beat BTC over 90 days, the equal-weight ALT/BTC index is above its 50-day average, and at least 40% still beat BTC after dropping the top 3. The price-family vote turns off if fewer than two of its three checks stay lit. MVRV leaves the cheap zone if it rises above the 10th percentile of its history.",
   "confidence": "LOW confidence: only three prior bear lows were tested. Research, not financial advice.",
-  "generated": "2026-12-25 19:53 UK",
+  "generated": "2026-12-26 02:42 UK",
   "asof": "2026-12-25"
  }
 }
